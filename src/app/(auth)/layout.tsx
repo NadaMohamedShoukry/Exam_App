@@ -10,7 +10,9 @@ function AuthLayout({ children }: AuthLayoutTypes) {
       {/* Fixed welcome section */}
       <AuthVisuals />
       {/* Dynamic auth forms */}
-      <section>{children}</section>
+      <section className="flex flex-col items-center justify-center">
+        {children}
+      </section>
     </main>
   );
 }
