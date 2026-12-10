@@ -6,17 +6,18 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import {
   CreateAccountFormValues,
   createAccountSchema,
-} from "../lib/schemas/auth.schema";
-import { createAccountAction } from "../lib/actions/auth.action";
+} from "../../lib/schemas/auth.schema";
+
 import { Field, FieldLabel } from "@/components/ui/field";
+import useCreateAccount from "../../lib/api/mutations/useCreateAccount";
+import Error from "@/shared/components/Error";
 function CreateAccountForm() {
   const router = useRouter();
-
+  const createAccountMutation = useCreateAccount();
   const {
     register,
     handleSubmit,
-    setError,
-    formState: { errors, isSubmitting },
+    formState: { errors },
   } = useForm<CreateAccountFormValues>({
     resolver: zodResolver(createAccountSchema),
     defaultValues: {
@@ -25,16 +26,16 @@ function CreateAccountForm() {
   });
 
   const onSubmit = async (data: CreateAccountFormValues) => {
-    const result = await createAccountAction(data);
-
-    if (!result.success) {
-      setError("root", {
-        message: result.message,
-      });
-      return;
-    }
-
-    router.push(`/verify-otp`);
+    console.log("i am in");
+    createAccountMutation.mutate(data, {
+      onSuccess: () => {
+        console.log("successssss is here ");
+        router.push(`/verify-otp?email=${encodeURIComponent(data.email)}`);
+      },
+      onError: (error) => {
+        console.error(error.message);
+      },
+    });
   };
 
   return (
@@ -54,16 +55,16 @@ function CreateAccountForm() {
           {...register("email")}
         />
       </Field>
-      {errors.email && <p>{errors.email.message}</p>}
-
-      {errors.root && <p>{errors.root.message}</p>}
-
+      {errors.email && <Error message={errors.email.message} />}
+      {createAccountMutation.isError && (
+        <Error message={createAccountMutation.error.message} />
+      )}
       <button
         className="mt-6 h-11.5 w-113 border border-blue-600 bg-blue-50 text-gray-800 text-sm font-medium"
         type="submit"
-        disabled={isSubmitting}
+        disabled={createAccountMutation.isPending}
       >
-        {isSubmitting ? "Sending..." : "Next  >"}
+        {createAccountMutation.isPending ? "Sending..." : "Next  >"}
       </button>
     </form>
   );

@@ -1,5 +1,44 @@
-function VerifyOtpPage() {
-  return <div>weeeeeeeeeeeeeeeeeeeeeeeeeeeeee</div>;
+import VerifyOtpForm from "@/features/authentication/components/forms/VerifyOtpForm";
+import Image from "next/image";
+import Link from "next/link";
+type Props = {
+  searchParams: Promise<{ email?: string }>;
+};
+async function VerifyOtpPage({ searchParams }: Props) {
+  const { email } = await searchParams;
+  return (
+    <div className="flex flex-col items-center justify-center gap-4">
+      <Image
+        src="/progress_1.jpg"
+        alt={"progress-1"}
+        width={452}
+        height={34.14}
+      />
+      <div className="mr-auto">
+        <h1 className=" text-3xl text-gray-800 font-bold mb-3">
+          Create Account
+        </h1>
+        <div className="space-y-2.5">
+          <h2 className="text-2xl font-bold text-blue-600">Verify OTP</h2>
+          <div className="text-[16px] font-medium text-gray-500">
+            <p>Please enter the 6-digit code we have sent to:</p>
+
+            <p className="text-gray-800">
+              {email}
+              <Link
+                href="/create-account"
+                className="ml-1 text-blue-600 hover:underline"
+              >
+                Edit
+              </Link>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <VerifyOtpForm email={email ?? ""} />
+    </div>
+  );
 }
 
 export default VerifyOtpPage;

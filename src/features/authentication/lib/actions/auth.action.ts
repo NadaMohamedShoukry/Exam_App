@@ -1,8 +1,8 @@
 "use server";
-import { redirect } from "next/navigation";
-import { createAccount } from "../api/auth.api";
+
+import { createAccount, verifyOtp } from "../api/auth.api";
 import { ICreateAccountRequest } from "../types/auth";
-import { createAccountSchema } from "../schemas/auth.schema";
+import { createAccountSchema, verifyOtpSchema } from "../schemas/auth.schema";
 
 export async function createAccountAction(values: ICreateAccountRequest) {
   const validation = createAccountSchema.safeParse(values);
@@ -11,10 +11,10 @@ export async function createAccountAction(values: ICreateAccountRequest) {
     console.log(validation.error?.issues);
     return {
       success: false,
-      message: "Please enter a valid email address.",
+      // message: "Please enter a valid email address.",
+      message: validation.error.issues[0].message,
     };
   }
-  //   let destination: string;
 
   try {
     const res = await createAccount(validation.data);
@@ -31,6 +31,38 @@ export async function createAccountAction(values: ICreateAccountRequest) {
           : "Unable to send OTP. Please try again.",
     };
   }
+}
 
-  //   redirect(destination);
+export async function verifyOtpAction(values: ICreateAccountRequest) {
+  console.log("2. Action started:", values);
+
+  const validation = verifyOtpSchema.safeParse(values);
+
+  if (!validation.success) {
+    console.log(validation.error?.issues);
+    return {
+      success: false,
+      message: "Please enter a valid otp.",
+    };
+  }
+
+  try {
+    console.log("3. Calling verifyOtp service");
+    const res = await verifyOtp(validation.data);
+    console.log("Service response:", res);
+
+    return {
+      success: true,
+      message: res.message || "Email verified successfully.",
+    };
+  } catch (error) {
+    console.error("Verification action error:", error);
+    return {
+      success: false,
+      message:
+        error instanceof Error
+          ? error.message
+          : "Unable to verify email. Please try again.",
+    };
+  }
 }
