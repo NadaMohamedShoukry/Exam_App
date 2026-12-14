@@ -18,10 +18,11 @@ import {
 } from "../../lib/schemas/auth.schema";
 import useRegister from "../../lib/api/mutations/useRegister";
 import { REGISTRATION_INFO_KEY } from "../../lib/constants/auth.constant";
-
+import { signIn } from "next-auth/react";
 function NewPasswordForm() {
   const router = useRouter();
   const registerMutation = useRegister();
+  const [signInError, setSignInError] = useState<string | null>(null);
   const [personalInfo] = useState<PersonalInfoFormValues | null>(() => {
     const savedInfo = sessionStorage.getItem(REGISTRATION_INFO_KEY);
 
@@ -69,9 +70,28 @@ function NewPasswordForm() {
     console.log("registerationData", registrationData);
 
     registerMutation.mutate(registrationData, {
-      onSuccess: () => {
+      onSuccess: async () => {
         sessionStorage.removeItem(REGISTRATION_INFO_KEY);
-        router.push("/login");
+        try {
+          const result = await signIn("credentials", {
+            email: registrationData.email,
+            password: registrationData.password,
+            redirect: false,
+            callbackUrl: "/student",
+          });
+          if (!result?.ok) {
+            setSignInError(
+              "Your account was created, but automatic login failed. Please log in.",
+            );
+            return;
+          }
+
+          router.replace(result.url ?? "/student");
+        } catch {
+          setSignInError(
+            "Your account was created, but automatic login failed. Please log in.",
+          );
+        }
       },
     });
   };
@@ -126,7 +146,7 @@ function NewPasswordForm() {
       {registerMutation.isError && (
         <Error message={registerMutation.error.message} />
       )}
-
+      {signInError && <Error message={signInError} />}
       <Button
         type="submit"
         className="mt-6 h-11.5 w-113 rounded-none border border-blue-600 bg-blue-50 hover:bg-blue-100 text-gray-800 text-sm font-medium"
