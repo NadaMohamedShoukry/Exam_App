@@ -1,8 +1,13 @@
 "use server";
 
-import { createAccount, verifyOtp } from "../api/auth.api";
+import { createAccount, register, verifyOtp } from "../api/auth.api";
 import { ICreateAccountRequest } from "../types/auth";
-import { createAccountSchema, verifyOtpSchema } from "../schemas/auth.schema";
+import {
+  createAccountSchema,
+  RegisterFormValues,
+  registerSchema,
+  verifyOtpSchema,
+} from "../schemas/auth.schema";
 
 export async function createAccountAction(values: ICreateAccountRequest) {
   const validation = createAccountSchema.safeParse(values);
@@ -12,7 +17,7 @@ export async function createAccountAction(values: ICreateAccountRequest) {
     return {
       success: false,
       // message: "Please enter a valid email address.",
-      message: validation.error.issues[0].message,
+      message: validation.error.issues[0].message || "Invalid data!",
     };
   }
 
@@ -42,7 +47,8 @@ export async function verifyOtpAction(values: ICreateAccountRequest) {
     console.log(validation.error?.issues);
     return {
       success: false,
-      message: "Please enter a valid otp.",
+      // message: "Please enter a valid otp.",
+      message: validation.error.issues[0].message || "Invalid otp!",
     };
   }
 
@@ -63,6 +69,35 @@ export async function verifyOtpAction(values: ICreateAccountRequest) {
         error instanceof Error
           ? error.message
           : "Unable to verify email. Please try again.",
+    };
+  }
+}
+
+export async function registerAction(values: RegisterFormValues) {
+  const validation = registerSchema.safeParse(values);
+
+  if (!validation.success) {
+    return {
+      success: false,
+      message: validation.error.issues[0]?.message ?? "Invalid form data.",
+    };
+  }
+
+  try {
+    const res = await register(values);
+
+    return {
+      success: true,
+      message: "Account created successfully.",
+      data: res,
+    };
+  } catch (error) {
+    return {
+      success: false,
+      message:
+        error instanceof Error
+          ? error.message
+          : "Unable to create your account. Please try again.",
     };
   }
 }

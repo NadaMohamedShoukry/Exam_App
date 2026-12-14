@@ -1,4 +1,4 @@
-import VerifyOtpForm from "@/features/authentication/components/forms/VerifyOtpForm";
+import VerifyOtpForm from "@/features/authentication/components/verify-otp/VerifyOtpForm";
 import Image from "next/image";
 import Link from "next/link";
 type Props = {

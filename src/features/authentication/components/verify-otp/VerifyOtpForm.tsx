@@ -10,13 +10,13 @@ import {
 } from "@/components/ui/input-otp";
 import ResetTimer from "../ResetTimer";
 
-import { createAccountAction } from "../../lib/actions/auth.action";
 import {
   VerifyOtpFormValues,
   verifyOtpSchema,
 } from "../../lib/schemas/auth.schema";
 import useVerifyOtp from "../../lib/api/mutations/useVerifyOtp";
 import Error from "@/shared/components/Error";
+import useCreateAccount from "../../lib/api/mutations/useCreateAccount";
 
 type VerifyOtpFormProps = {
   email: string;
@@ -24,6 +24,7 @@ type VerifyOtpFormProps = {
 function VerifyOtpForm({ email }: VerifyOtpFormProps) {
   const router = useRouter();
   const verifyOtoMutation = useVerifyOtp();
+  const createAccountMutation = useCreateAccount();
   const {
     control,
     handleSubmit,
@@ -48,7 +49,7 @@ function VerifyOtpForm({ email }: VerifyOtpFormProps) {
     });
   };
   const handleReset = async () => {
-    await createAccountAction({ email });
+    createAccountMutation.mutate({ email });
     reset({ email: "", code: "" });
   };
   return (
@@ -75,7 +76,12 @@ function VerifyOtpForm({ email }: VerifyOtpFormProps) {
         )}
       />
 
+      {/* Error Handling */}
       {errors.email && <Error message={errors.email.message} />}
+      {verifyOtoMutation.isError && (
+        <Error message={verifyOtoMutation.error.message} />
+      )}
+
       {/* Interactive Reset and Timer so it is in a client component*/}
       <ResetTimer
         onResend={handleReset}

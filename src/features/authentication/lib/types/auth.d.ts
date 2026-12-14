@@ -13,3 +13,40 @@ export interface IVerifyOtpRequest {
 export interface IVerifyOtpResponse {
   message: string;
 }
+
+export interface IRegisterRequest {
+  username: string;
+  email: string;
+  password: string;
+  confirmPassword: string;
+  firstName: string;
+  lastName: string;
+  phone: string;
+}
+export interface IUser {
+  id: string;
+  username: string;
+  email: string;
+  phone: string;
+  firstName: string;
+  lastName: string;
+  profilePhoto: string | null;
+  emailVerified: boolean;
+  phoneVerified: boolean;
+  role: "ADMIN" | "USER";
+  createdAt: string;
+  updatedAt: string;
+}
+export interface IRegisterResponse {
+  user: IUser;
+  token: string;
+}
+
+export interface ILoginRequest {
+  username: string;
+  password: string;
+}
+export interface ILoginResponse {
+  user: IUser;
+  token: string;
+}

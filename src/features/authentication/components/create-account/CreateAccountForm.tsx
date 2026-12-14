@@ -55,10 +55,13 @@ function CreateAccountForm() {
           {...register("email")}
         />
       </Field>
+
+      {/* Error Handling */}
       {errors.email && <Error message={errors.email.message} />}
       {createAccountMutation.isError && (
         <Error message={createAccountMutation.error.message} />
       )}
+
       <button
         className="mt-6 h-11.5 w-113 border border-blue-600 bg-blue-50 text-gray-800 text-sm font-medium"
         type="submit"

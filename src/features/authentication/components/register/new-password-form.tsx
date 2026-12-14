@@ -1,0 +1,141 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Field, FieldLabel, FieldError } from "@/components/ui/field";
+
+import Error from "@/shared/components/Error";
+import {
+  PasswordFormValues,
+  passwordSchema,
+  PersonalInfoFormValues,
+  personalInfoSchema,
+} from "../../lib/schemas/auth.schema";
+import useRegister from "../../lib/api/mutations/useRegister";
+import { REGISTRATION_INFO_KEY } from "../../lib/constants/auth.constant";
+
+function NewPasswordForm() {
+  const router = useRouter();
+  const registerMutation = useRegister();
+  const [personalInfo] = useState<PersonalInfoFormValues | null>(() => {
+    const savedInfo = sessionStorage.getItem(REGISTRATION_INFO_KEY);
+
+    if (!savedInfo) return null;
+
+    try {
+      const parsedInfo = personalInfoSchema.safeParse(JSON.parse(savedInfo));
+
+      if (!parsedInfo.success) {
+        sessionStorage.removeItem(REGISTRATION_INFO_KEY);
+        return null;
+      }
+
+      return parsedInfo.data;
+    } catch {
+      sessionStorage.removeItem(REGISTRATION_INFO_KEY);
+      return null;
+    }
+  });
+
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm<PasswordFormValues>({
+    resolver: zodResolver(passwordSchema),
+    defaultValues: {
+      password: "",
+      confirmPassword: "",
+    },
+  });
+
+  useEffect(() => {
+    if (!personalInfo) {
+      router.replace("/register");
+    }
+  }, [personalInfo, router]);
+  const onSubmit = (passwords: PasswordFormValues) => {
+    if (!personalInfo) return;
+
+    const registrationData = {
+      ...personalInfo,
+      ...passwords,
+    };
+    console.log("registerationData", registrationData);
+
+    registerMutation.mutate(registrationData, {
+      onSuccess: () => {
+        sessionStorage.removeItem(REGISTRATION_INFO_KEY);
+        router.push("/login");
+      },
+    });
+  };
+
+  if (!personalInfo) return null;
+
+  return (
+    <form
+      onSubmit={handleSubmit(onSubmit, (errors) => {
+        console.log("Validation errors:", errors);
+      })}
+      className="flex flex-col gap-4"
+    >
+      <Field className="gap-px">
+        <FieldLabel
+          htmlFor="password"
+          className="font-medium text-[16px] text-gray-800"
+        >
+          Password
+        </FieldLabel>
+        <Input
+          id="password"
+          type="password"
+          placeholder="Enter password"
+          className="h-11.5 w-113 rounded-none border-gray-200 placeholder:text-gray-400 placeholder:text-sm placeholder:font-normal focus-visible:ring-0 focus-visible:ring-offset-0 focus-visible:border-gray-200"
+          autoComplete="new-password"
+          aria-invalid={!!errors.password}
+          {...register("password")}
+        />
+        <FieldError errors={[errors.password]} />
+      </Field>
+
+      <Field className="gap-px">
+        <FieldLabel
+          htmlFor="confirmPassword"
+          className="font-medium text-[16px] text-gray-800"
+        >
+          Confirm Password
+        </FieldLabel>
+        <Input
+          id="confirmPassword"
+          type="password"
+          placeholder="Confirm password"
+          className="h-11.5 w-113 rounded-none border-gray-200 placeholder:text-gray-400 placeholder:text-sm placeholder:font-normal focus-visible:ring-0 focus-visible:ring-offset-0 focus-visible:border-gray-200"
+          autoComplete="new-password"
+          aria-invalid={!!errors.confirmPassword}
+          {...register("confirmPassword")}
+        />
+        <FieldError errors={[errors.confirmPassword]} />
+      </Field>
+
+      {registerMutation.isError && (
+        <Error message={registerMutation.error.message} />
+      )}
+
+      <Button
+        type="submit"
+        className="mt-6 h-11.5 w-113 rounded-none border border-blue-600 bg-blue-50 hover:bg-blue-100 text-gray-800 text-sm font-medium"
+        disabled={registerMutation.isPending}
+      >
+        {registerMutation.isPending ? "Registering..." : "Register"}
+      </Button>
+    </form>
+  );
+}
+
+export default NewPasswordForm;

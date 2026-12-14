@@ -2,6 +2,10 @@ import "server-only";
 import {
   ICreateAccountRequest,
   ICreateAccountResponse,
+  ILoginRequest,
+  ILoginResponse,
+  IRegisterRequest,
+  IRegisterResponse,
   IVerifyOtpRequest,
   IVerifyOtpResponse,
 } from "../types/auth";
@@ -28,4 +32,25 @@ export async function verifyOtp(credentials: IVerifyOtpRequest) {
   );
   console.log(res.data);
   return res.data;
+}
+export async function register(credentials: IRegisterRequest) {
+  const api = createAxiosApiClient();
+  console.log("Register credentials", credentials);
+  const res = await api.post<IRegisterResponse>(
+    "/api/auth/register",
+    credentials,
+  );
+  console.log("Register res data", res.data);
+  return res.data;
+}
+
+export async function login(credentials: ILoginRequest) {
+  const api = createAxiosApiClient();
+
+  const response = await api.post<ILoginResponse>(
+    "/api/auth/login",
+    credentials,
+  );
+
+  return response.data;
 }
