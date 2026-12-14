@@ -46,7 +46,7 @@ export type PasswordFormValues = z.infer<typeof passwordSchema>;
 export type RegisterFormValues = z.infer<typeof registerSchema>;
 
 export const loginSchema = z.object({
-  username: z.string("Please enter your name."),
+  username: z.string().min(1, "Please enter your name."),
   password: z.string().min(1, "Password is required."),
 });
 
