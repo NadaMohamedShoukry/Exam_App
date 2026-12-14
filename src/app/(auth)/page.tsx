@@ -7,7 +7,10 @@ function LoginPage() {
       <LoginForm />
       <p className="font-medium text-sm text-center text-gray-500 mt-3">
         Don’t have an account?
-        <Link href="/" className="text-blue-600 hover:underline ml-1">
+        <Link
+          href="/create-account"
+          className="text-blue-600 hover:underline ml-1"
+        >
           Create yours
         </Link>
       </p>

@@ -100,7 +100,7 @@ function LoginForm() {
         <FieldError errors={[errors.password]} />
       </Field>
       <Link
-        href="/"
+        href="/forgot-password"
         className="text-blue-600 text-sm font-medium hover:underline ml-auto"
       >
         Forgot your password?
