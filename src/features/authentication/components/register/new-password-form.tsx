@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Field, FieldLabel, FieldError } from "@/components/ui/field";
 
-import Error from "@/shared/components/Error";
+import Error from "@/shared/components/error";
 import {
   PasswordFormValues,
   passwordSchema,

@@ -1,4 +1,4 @@
-import AuthVisuals from "@/features/authentication/layout/AuthVisuals";
+import AuthVisuals from "@/features/authentication/layout/auth-visuals";
 import { ReactNode } from "react";
 
 interface AuthLayoutTypes {

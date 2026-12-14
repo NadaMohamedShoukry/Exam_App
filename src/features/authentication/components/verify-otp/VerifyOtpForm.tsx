@@ -8,14 +8,14 @@ import {
   InputOTPGroup,
   InputOTPSlot,
 } from "@/components/ui/input-otp";
-import ResetTimer from "../ResetTimer";
+import ResetTimer from "../reset-timer";
 
 import {
   VerifyOtpFormValues,
   verifyOtpSchema,
 } from "../../lib/schemas/auth.schema";
 import useVerifyOtp from "../../lib/api/mutations/useVerifyOtp";
-import Error from "@/shared/components/Error";
+import Error from "@/shared/components/error";
 import useCreateAccount from "../../lib/api/mutations/useCreateAccount";
 
 type VerifyOtpFormProps = {

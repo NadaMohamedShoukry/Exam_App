@@ -1,4 +1,4 @@
-import CreateAccountForm from "@/features/authentication/components/create-account/CreateAccountForm";
+import CreateAccountForm from "@/features/authentication/components/create-account/create-account-form";
 import Link from "next/link";
 function CreateAccountPage() {
   return (

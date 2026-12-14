@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
-import QueryProvider from "@/shared/components/QueryProvider";
+import QueryProvider from "@/shared/components/query-provider";
 
 // const geistSans = Geist({
 //   variable: "--font-geist-sans",

@@ -10,7 +10,7 @@ import {
 
 import { Field, FieldLabel } from "@/components/ui/field";
 import useCreateAccount from "../../lib/api/mutations/useCreateAccount";
-import Error from "@/shared/components/Error";
+import Error from "@/shared/components/error";
 function CreateAccountForm() {
   const router = useRouter();
   const createAccountMutation = useCreateAccount();
