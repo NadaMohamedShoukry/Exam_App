@@ -1,12 +1,12 @@
 "use-client";
 import { useEffect, useState } from "react";
 
-type ResetTimerProps = {
+type TimerResetProps = {
   onResend: () => void;
   time: number; // passed in seconds
   message: string;
 };
-function ResetTimer({ onResend, time, message }: ResetTimerProps) {
+function TimerReset({ onResend, time, message }: TimerResetProps) {
   const [seconds, setSeconds] = useState(time);
   useEffect(() => {
     if (seconds === 0) return;
@@ -35,4 +35,4 @@ function ResetTimer({ onResend, time, message }: ResetTimerProps) {
   );
 }
 
-export default ResetTimer;
+export default TimerReset;

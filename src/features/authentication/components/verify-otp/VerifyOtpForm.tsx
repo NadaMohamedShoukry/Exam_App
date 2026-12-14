@@ -8,7 +8,6 @@ import {
   InputOTPGroup,
   InputOTPSlot,
 } from "@/components/ui/input-otp";
-import ResetTimer from "../reset-timer";
 
 import {
   VerifyOtpFormValues,
@@ -17,6 +16,8 @@ import {
 import useVerifyOtp from "../../lib/api/mutations/useVerifyOtp";
 import Error from "@/shared/components/error";
 import useCreateAccount from "../../lib/api/mutations/useCreateAccount";
+import { Button } from "@/components/ui/button";
+import TimerReset from "../timer-reset";
 
 type VerifyOtpFormProps = {
   email: string;
@@ -83,18 +84,18 @@ function VerifyOtpForm({ email }: VerifyOtpFormProps) {
       )}
 
       {/* Interactive Reset and Timer so it is in a client component*/}
-      <ResetTimer
+      <TimerReset
         onResend={handleReset}
         time={60}
         message="You can request another code in"
       />
-      <button
-        className="mt-6 h-11.5 w-113 border border-blue-600 bg-blue-50 text-gray-800 text-sm font-medium"
+      <Button
+        className="mt-6 h-11.5 w-113 rounded-none border border-blue-600 bg-blue-50 hover:bg-blue-100 text-gray-800 text-sm font-medium"
         type="submit"
         disabled={verifyOtoMutation.isPending}
       >
         {verifyOtoMutation.isPending ? "Sending..." : "Verify Code"}
-      </button>
+      </Button>
     </form>
   );
 }

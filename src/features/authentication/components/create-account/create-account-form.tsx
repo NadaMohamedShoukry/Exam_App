@@ -11,6 +11,7 @@ import {
 import { Field, FieldLabel } from "@/components/ui/field";
 import useCreateAccount from "../../lib/api/mutations/useCreateAccount";
 import Error from "@/shared/components/error";
+import { Button } from "@/components/ui/button";
 function CreateAccountForm() {
   const router = useRouter();
   const createAccountMutation = useCreateAccount();
@@ -45,7 +46,7 @@ function CreateAccountForm() {
           htmlFor="email-to-create-account"
           className="font-medium text-[16px] text-gray-800"
         >
-          Email
+          Email <span className="text-red-600">*</span>
         </FieldLabel>
         <Input
           id="email-to-create-account"
@@ -62,13 +63,13 @@ function CreateAccountForm() {
         <Error message={createAccountMutation.error.message} />
       )}
 
-      <button
-        className="mt-6 h-11.5 w-113 border border-blue-600 bg-blue-50 text-gray-800 text-sm font-medium"
+      <Button
+        className="mt-6 h-11.5 w-113 border border-blue-600 rounded-none bg-blue-50 hover:bg-blue-100 text-gray-800 text-sm font-medium"
         type="submit"
         disabled={createAccountMutation.isPending}
       >
         {createAccountMutation.isPending ? "Sending..." : "Next  >"}
-      </button>
+      </Button>
     </form>
   );
 }

@@ -64,7 +64,7 @@ function PersonalInfoForm() {
             htmlFor="firstName"
             className="font-medium text-[16px] text-gray-800"
           >
-            First Name
+            First Name <span className="text-red-500">*</span>
           </FieldLabel>
           <Input
             id="firstName"
@@ -81,7 +81,7 @@ function PersonalInfoForm() {
             htmlFor="lastName"
             className="font-medium text-[16px] text-gray-800"
           >
-            Last Name
+            Last Name <span className="text-red-500">*</span>
           </FieldLabel>
           <Input
             id="lastName"
@@ -99,7 +99,7 @@ function PersonalInfoForm() {
           htmlFor="username"
           className="font-medium text-[16px] text-gray-800"
         >
-          Username
+          Username <span className="text-red-500">*</span>
         </FieldLabel>
         <Input
           id="username"
@@ -116,7 +116,7 @@ function PersonalInfoForm() {
           htmlFor="email"
           className="font-medium text-[16px] text-gray-800"
         >
-          Email
+          Email <span className="text-red-500">*</span>
         </FieldLabel>
         <Input
           id="email"
@@ -135,7 +135,7 @@ function PersonalInfoForm() {
           htmlFor="phone"
           className="font-medium text-[16px] text-gray-800"
         >
-          Phone
+          Phone <span className="text-red-500">*</span>
         </FieldLabel>
         <Input
           id="phone"

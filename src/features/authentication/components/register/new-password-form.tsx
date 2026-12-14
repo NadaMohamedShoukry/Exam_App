@@ -19,6 +19,7 @@ import {
 import useRegister from "../../lib/api/mutations/useRegister";
 import { REGISTRATION_INFO_KEY } from "../../lib/constants/auth.constant";
 import { signIn } from "next-auth/react";
+import PasswordInput from "../password-input";
 function NewPasswordForm() {
   const router = useRouter();
   const registerMutation = useRegister();
@@ -110,11 +111,10 @@ function NewPasswordForm() {
           htmlFor="password"
           className="font-medium text-[16px] text-gray-800"
         >
-          Password
+          Password <span className="text-red-500">*</span>
         </FieldLabel>
-        <Input
+        <PasswordInput
           id="password"
-          type="password"
           placeholder="Enter password"
           className="h-11.5 w-113 rounded-none border-gray-200 placeholder:text-gray-400 placeholder:text-sm placeholder:font-normal focus-visible:ring-0 focus-visible:ring-offset-0 focus-visible:border-gray-200"
           autoComplete="new-password"
@@ -129,11 +129,10 @@ function NewPasswordForm() {
           htmlFor="confirmPassword"
           className="font-medium text-[16px] text-gray-800"
         >
-          Confirm Password
+          Confirm Password <span className="text-red-500">*</span>
         </FieldLabel>
-        <Input
+        <PasswordInput
           id="confirmPassword"
-          type="password"
           placeholder="Confirm password"
           className="h-11.5 w-113 rounded-none border-gray-200 placeholder:text-gray-400 placeholder:text-sm placeholder:font-normal focus-visible:ring-0 focus-visible:ring-offset-0 focus-visible:border-gray-200"
           autoComplete="new-password"

@@ -13,6 +13,7 @@ import { Field, FieldLabel, FieldError } from "@/components/ui/field";
 import Error from "@/shared/components/error";
 import { loginSchema, LoginFormValues } from "../../lib/schemas/auth.schema";
 import Link from "next/link";
+import PasswordInput from "../password-input";
 
 function LoginForm() {
   const router = useRouter();
@@ -63,7 +64,7 @@ function LoginForm() {
           htmlFor="username"
           className="font-medium text-[16px] text-gray-800"
         >
-          Username
+          Username <span className="text-red-500">*</span>
         </FieldLabel>
 
         <Input
@@ -84,12 +85,11 @@ function LoginForm() {
           htmlFor="password"
           className="font-medium text-[16px] text-gray-800"
         >
-          Password
+          Password <span className="text-red-500">*</span>
         </FieldLabel>
 
-        <Input
+        <PasswordInput
           id="password"
-          type="password"
           placeholder="Enter password"
           className="h-11.5 w-113 rounded-none border-gray-200 placeholder:text-gray-400 placeholder:text-sm placeholder:font-normal focus-visible:ring-0 focus-visible:ring-offset-0 focus-visible:border-gray-200 aria-invalid:ring-0 aria-invalid:ring-offset-0"
           autoComplete="current-password"
