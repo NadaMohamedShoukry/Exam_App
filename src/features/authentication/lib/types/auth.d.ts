@@ -30,7 +30,7 @@ export interface IUser {
   phone: string;
   firstName: string;
   lastName: string;
-  profilePhoto: string | null;
+  profilePhoto?: string | null;
   emailVerified: boolean;
   phoneVerified: boolean;
   role: "ADMIN" | "USER";
@@ -47,6 +47,7 @@ export interface ILoginRequest {
   password: string;
 }
 export interface ILoginResponse {
-  user: IUser;
-  token: string;
+  status: boolean;
+  code: number;
+  payload: { user: IUser; token: string };
 }

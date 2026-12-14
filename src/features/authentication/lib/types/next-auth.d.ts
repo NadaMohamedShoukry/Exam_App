@@ -7,7 +7,7 @@ declare module "next-auth" {
     phone: string;
     firstName: string;
     lastName: string;
-    profilePhoto: string | null;
+    profilePhoto?: string | null;
     emailVerified: boolean | null | Date;
     phoneVerified: boolean;
     role: string;
@@ -20,7 +20,7 @@ declare module "next-auth" {
       phone: string;
       firstName: string;
       lastName: string;
-      profilePhoto: string | null;
+      profilePhoto?: string | null;
       emailVerified: boolean | null | Date;
       phoneVerified: boolean;
       role: string;
@@ -37,7 +37,7 @@ declare module "next-auth/jwt" {
     phone: string;
     firstName: string;
     lastName: string;
-    profilePhoto: string | null;
+    profilePhoto?: string | null;
     emailVerified: boolean | null | Date;
     phoneVerified: boolean;
   }

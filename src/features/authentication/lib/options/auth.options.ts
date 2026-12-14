@@ -7,11 +7,10 @@ export const authOptions: NextAuthOptions = {
   providers: [
     CredentialsProvider({
       name: "Credentials",
-
       credentials: {
-        email: {
+        username: {
           label: "Username",
-          type: "username",
+          type: "text",
         },
         password: {
           label: "Password",
@@ -20,22 +19,33 @@ export const authOptions: NextAuthOptions = {
       },
 
       async authorize(credentials) {
+        console.log("Credentials received:", {
+          username: credentials?.username,
+          hasPassword: !!credentials?.password,
+        });
+
         const validation = loginSchema.safeParse(credentials);
 
         if (!validation.success) {
           return null;
         }
 
-        const response = await login(validation.data);
+        try {
+          const response = await login(validation.data);
+          const { user, token } = response.payload;
+          if (!user || !token) {
+            console.log("Missing user or token in response");
+            return null;
+          }
 
-        if (!response.user || !response.token) {
-          return null;
+          return {
+            ...user,
+            token,
+          };
+        } catch (error) {
+          console.error("Express login request failed:", error);
+          throw error;
         }
-
-        return {
-          ...response.user,
-          token: response.token,
-        };
       },
     }),
   ],
@@ -80,7 +90,7 @@ export const authOptions: NextAuthOptions = {
   },
 
   pages: {
-    signIn: "/login",
+    signIn: "/",
   },
 
   secret: process.env.NEXTAUTH_SECRET,

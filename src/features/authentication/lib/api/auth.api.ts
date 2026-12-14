@@ -51,6 +51,6 @@ export async function login(credentials: ILoginRequest) {
     "/api/auth/login",
     credentials,
   );
-
+  console.log("Raw Axios response:", response.data);
   return response.data;
 }

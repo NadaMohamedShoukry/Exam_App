@@ -40,9 +40,9 @@ function LoginForm() {
         username: data.username,
         password: data.password,
         redirect: false,
-        callbackUrl: "/student",
+        callbackUrl: "/register",
       });
-
+      console.log("NextAuth signIn result:", result);
       if (!result?.ok || result.error) {
         setSignInError("Invalid username or password.");
         return;
