@@ -2,6 +2,8 @@ import "server-only";
 import {
   ICreateAccountRequest,
   ICreateAccountResponse,
+  IForgotPasswordRequest,
+  IForgotPasswordResponse,
   ILoginRequest,
   ILoginResponse,
   IRegisterRequest,
@@ -49,6 +51,17 @@ export async function login(credentials: ILoginRequest) {
 
   const response = await api.post<ILoginResponse>(
     "/api/auth/login",
+    credentials,
+  );
+  console.log("Raw Axios response:", response.data);
+  return response.data;
+}
+
+export async function forgotPassword(credentials: IForgotPasswordRequest) {
+  const api = createAxiosApiClient();
+  console.log(credentials);
+  const response = await api.post<IForgotPasswordResponse>(
+    "/api/auth/forgot-password",
     credentials,
   );
   console.log("Raw Axios response:", response.data);

@@ -1,9 +1,16 @@
 "use server";
 
-import { createAccount, register, verifyEmail } from "../api/auth.api";
-import { ICreateAccountRequest } from "../types/auth";
+import {
+  createAccount,
+  forgotPassword,
+  register,
+  verifyEmail,
+} from "../api/auth.api";
+import { ICreateAccountRequest, IForgotPasswordRequest } from "../types/auth";
 import {
   createAccountSchema,
+  forgotPasswordRequestSchema,
+  forgotPasswordSchema,
   RegisterFormValues,
   registerSchema,
   verifyEmailSchema,
@@ -98,6 +105,35 @@ export async function registerAction(values: RegisterFormValues) {
         error instanceof Error
           ? error.message
           : "Unable to create your account. Please try again.",
+    };
+  }
+}
+
+export async function forgotPasswordAction(values: IForgotPasswordRequest) {
+  const validation = forgotPasswordRequestSchema.safeParse(values);
+  console.log(validation);
+  if (!validation.success) {
+    console.log(validation.error?.issues);
+    return {
+      success: false,
+      // message: "Please enter a valid email address.",
+      message: validation.error.issues[0].message || "Invalid data!",
+    };
+  }
+
+  try {
+    const res = await forgotPassword(validation.data);
+    return {
+      success: true,
+      message: res.message || "Token sent successfully.",
+    };
+  } catch (error) {
+    return {
+      success: false,
+      message:
+        error instanceof Error
+          ? error.message
+          : "Unable to send token. Please try again.",
     };
   }
 }

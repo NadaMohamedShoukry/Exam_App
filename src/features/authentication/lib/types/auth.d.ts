@@ -51,3 +51,12 @@ export interface ILoginResponse {
   code: number;
   payload: { user: IUser; token: string };
 }
+
+export interface IForgotPasswordRequest {
+  email: string;
+  redirectUrl: string;
+}
+export interface IForgotPasswordResponse {
+  message: string;
+  resetToken: string;
+}

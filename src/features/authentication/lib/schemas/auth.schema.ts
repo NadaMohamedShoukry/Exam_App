@@ -51,3 +51,12 @@ export const loginSchema = z.object({
 });
 
 export type LoginFormValues = z.infer<typeof loginSchema>;
+
+export const forgotPasswordSchema = z.object({
+  email: z.email("Please enter a valid email."),
+});
+export const forgotPasswordRequestSchema = z.object({
+  email: z.email("Please enter a valid email."),
+  redirectUrl: z.url(),
+});
+export type ForgotPasswordFormValues = z.infer<typeof forgotPasswordSchema>;
