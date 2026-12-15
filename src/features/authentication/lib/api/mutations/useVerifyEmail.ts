@@ -1,12 +1,12 @@
 import { useMutation } from "@tanstack/react-query";
-import { VerifyOtpFormValues } from "../../schemas/auth.schema";
-import { verifyOtpAction } from "../../actions/auth.action";
+import { VerifyEmailFormValues } from "../../schemas/auth.schema";
+import { verifyEmailAction } from "../../actions/auth.action";
 
-function useVerifyOtp() {
+function useVerifyEmail() {
   return useMutation({
-    mutationFn: async (values: VerifyOtpFormValues) => {
+    mutationFn: async (values: VerifyEmailFormValues) => {
       console.log("1. Mutation started");
-      const result = await verifyOtpAction(values);
+      const result = await verifyEmailAction(values);
       console.log("4. Action result:", result);
       if (!result.success) {
         throw new Error(result.message);
@@ -18,4 +18,4 @@ function useVerifyOtp() {
   });
 }
 
-export default useVerifyOtp;
+export default useVerifyEmail;

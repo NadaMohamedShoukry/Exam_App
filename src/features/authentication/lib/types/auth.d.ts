@@ -6,11 +6,11 @@ export interface ICreateAccountResponse {
   code: string;
 }
 
-export interface IVerifyOtpRequest {
+export interface IVerifyEmailRequest {
   email: string;
   code: string;
 }
-export interface IVerifyOtpResponse {
+export interface IVerifyEmailResponse {
   message: string;
 }
 

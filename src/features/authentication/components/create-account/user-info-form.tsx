@@ -7,22 +7,23 @@ import { Field, FieldLabel, FieldError } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import {
-  PersonalInfoFormValues,
-  personalInfoSchema,
+  UserInfoFormValues,
+  userInfoSchema,
 } from "../../lib/schemas/auth.schema";
 import { REGISTRATION_INFO_KEY } from "../../lib/constants/auth.constant";
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 
-function PersonalInfoForm() {
+function UserInfoForm() {
   const router = useRouter();
+
   const {
     register,
     handleSubmit,
     reset,
     formState: { errors },
-  } = useForm<PersonalInfoFormValues>({
-    resolver: zodResolver(personalInfoSchema),
+  } = useForm<UserInfoFormValues>({
+    resolver: zodResolver(userInfoSchema),
     defaultValues: {
       firstName: "",
       lastName: "",
@@ -38,7 +39,7 @@ function PersonalInfoForm() {
     if (!savedInfo) return;
 
     try {
-      const parsedInfo = personalInfoSchema.safeParse(JSON.parse(savedInfo));
+      const parsedInfo = userInfoSchema.safeParse(JSON.parse(savedInfo));
 
       if (parsedInfo.success) {
         reset(parsedInfo.data);
@@ -50,10 +51,10 @@ function PersonalInfoForm() {
     }
   }, [reset]);
 
-  const onSubmit = (values: PersonalInfoFormValues) => {
+  const onSubmit = (values: UserInfoFormValues) => {
     sessionStorage.setItem(REGISTRATION_INFO_KEY, JSON.stringify(values));
-
-    router.push("/register/new-password");
+    //TODO: Check this
+    router.push("register/password");
   };
 
   return (
@@ -69,7 +70,7 @@ function PersonalInfoForm() {
           <Input
             id="firstName"
             placeholder="First name"
-            className="h-11.5 w-113 rounded-none border-gray-200 placeholder:text-gray-400 placeholder:text-sm placeholder:font-normal focus-visible:ring-0 focus-visible:ring-offset-0 focus-visible:border-gray-200"
+            className="h-11.5 w-113 rounded-none border-gray-200 placeholder:text-gray-400 placeholder:text-sm placeholder:font-normal focus-visible:ring-0 focus-visible:ring-offset-0 focus-visible:border-gray-200 aria-invalid:ring-0 aria-invalid:ring-offset-0"
             aria-invalid={!!errors.firstName}
             {...register("firstName")}
           />
@@ -86,7 +87,7 @@ function PersonalInfoForm() {
           <Input
             id="lastName"
             placeholder="Last name"
-            className="h-11.5 w-113 rounded-none border-gray-200 placeholder:text-gray-400 placeholder:text-sm placeholder:font-normal focus-visible:ring-0 focus-visible:ring-offset-0 focus-visible:border-gray-200"
+            className="h-11.5 w-113 rounded-none border-gray-200 placeholder:text-gray-400 aria-invalid:ring-0 aria-invalid:ring-offset-0 placeholder:text-sm placeholder:font-normal focus-visible:ring-0 focus-visible:ring-offset-0 focus-visible:border-gray-200"
             aria-invalid={!!errors.lastName}
             {...register("lastName")}
           />
@@ -104,7 +105,7 @@ function PersonalInfoForm() {
         <Input
           id="username"
           placeholder="Username"
-          className="h-11.5 w-113 rounded-none border-gray-200 placeholder:text-gray-400 placeholder:text-sm placeholder:font-normal focus-visible:ring-0 focus-visible:ring-offset-0 focus-visible:border-gray-200"
+          className="h-11.5 w-113 rounded-none border-gray-200 aria-invalid:ring-0 aria-invalid:ring-offset-0 placeholder:text-gray-400 placeholder:text-sm placeholder:font-normal focus-visible:ring-0 focus-visible:ring-offset-0 focus-visible:border-gray-200"
           aria-invalid={!!errors.username}
           {...register("username")}
         />
@@ -122,7 +123,7 @@ function PersonalInfoForm() {
           id="email"
           type="email"
           placeholder="Email"
-          className="h-11.5 w-113 rounded-none border-gray-200 placeholder:text-gray-400 placeholder:text-sm placeholder:font-normal focus-visible:ring-0 focus-visible:ring-offset-0 focus-visible:border-gray-200"
+          className="h-11.5 w-113 rounded-none border-gray-200 placeholder:text-gray-400 aria-invalid:ring-0 aria-invalid:ring-offset-0 placeholder:text-sm placeholder:font-normal focus-visible:ring-0 focus-visible:ring-offset-0 focus-visible:border-gray-200"
           autoComplete="email"
           aria-invalid={!!errors.email}
           {...register("email")}
@@ -141,7 +142,7 @@ function PersonalInfoForm() {
           id="phone"
           type="tel"
           placeholder="Phone number"
-          className="h-11.5 w-113 rounded-none border-gray-200 placeholder:text-gray-400 placeholder:text-sm placeholder:font-normal focus-visible:ring-0 focus-visible:ring-offset-0 focus-visible:border-gray-200"
+          className="h-11.5 w-113 rounded-none border-gray-200 aria-invalid:ring-0 aria-invalid:ring-offset-0 placeholder:text-gray-400 placeholder:text-sm placeholder:font-normal focus-visible:ring-0 focus-visible:ring-offset-0 focus-visible:border-gray-200"
           aria-invalid={!!errors.phone}
           {...register("phone")}
         />
@@ -158,4 +159,4 @@ function PersonalInfoForm() {
   );
 }
 
-export default PersonalInfoForm;
+export default UserInfoForm;

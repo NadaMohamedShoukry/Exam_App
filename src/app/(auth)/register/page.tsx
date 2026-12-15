@@ -1,4 +1,4 @@
-import PersonalInfoForm from "@/features/authentication/components/register/personal-info-form";
+import UserInfoForm from "@/features/authentication/components/create-account/user-info-form";
 import Image from "next/image";
 
 function RegisterPage() {
@@ -14,7 +14,7 @@ function RegisterPage() {
         <h1 className=" text-3xl text-gray-800 font-bold mb-3">
           Create Account
         </h1>
-        <PersonalInfoForm />
+        <UserInfoForm />
       </div>
     </div>
   );

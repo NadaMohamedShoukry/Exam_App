@@ -1,12 +1,12 @@
 "use server";
 
-import { createAccount, register, verifyOtp } from "../api/auth.api";
+import { createAccount, register, verifyEmail } from "../api/auth.api";
 import { ICreateAccountRequest } from "../types/auth";
 import {
   createAccountSchema,
   RegisterFormValues,
   registerSchema,
-  verifyOtpSchema,
+  verifyEmailSchema,
 } from "../schemas/auth.schema";
 
 export async function createAccountAction(values: ICreateAccountRequest) {
@@ -38,10 +38,10 @@ export async function createAccountAction(values: ICreateAccountRequest) {
   }
 }
 
-export async function verifyOtpAction(values: ICreateAccountRequest) {
+export async function verifyEmailAction(values: ICreateAccountRequest) {
   console.log("2. Action started:", values);
 
-  const validation = verifyOtpSchema.safeParse(values);
+  const validation = verifyEmailSchema.safeParse(values);
 
   if (!validation.success) {
     console.log(validation.error?.issues);
@@ -54,7 +54,7 @@ export async function verifyOtpAction(values: ICreateAccountRequest) {
 
   try {
     console.log("3. Calling verifyOtp service");
-    const res = await verifyOtp(validation.data);
+    const res = await verifyEmail(validation.data);
     console.log("Service response:", res);
 
     return {

@@ -6,14 +6,14 @@ export const createAccountSchema = z.object({
 
 export type CreateAccountFormValues = z.infer<typeof createAccountSchema>;
 
-export const verifyOtpSchema = z.object({
+export const verifyEmailSchema = z.object({
   email: z.email(),
   code: z.string().length(6, "Please enter a valid otp."),
 });
 
-export type VerifyOtpFormValues = z.infer<typeof verifyOtpSchema>;
+export type VerifyEmailFormValues = z.infer<typeof verifyEmailSchema>;
 
-export const personalInfoSchema = z.object({
+export const userInfoSchema = z.object({
   username: z.string().min(3, "Username must be at least 3 characters."),
   email: z.email("Please enter a valid email address."),
   firstName: z.string().min(1, "First name is required."),
@@ -31,7 +31,7 @@ export const passwordSchema = z
     path: ["confirmPassword"],
   });
 
-export const registerSchema = personalInfoSchema
+export const registerSchema = userInfoSchema
   .extend({
     password: z.string().min(8, "Password must be at least 8 characters."),
     confirmPassword: z.string().min(1, "Please confirm your password."),
@@ -41,7 +41,7 @@ export const registerSchema = personalInfoSchema
     path: ["confirmPassword"],
   });
 
-export type PersonalInfoFormValues = z.infer<typeof personalInfoSchema>;
+export type UserInfoFormValues = z.infer<typeof userInfoSchema>;
 export type PasswordFormValues = z.infer<typeof passwordSchema>;
 export type RegisterFormValues = z.infer<typeof registerSchema>;
 

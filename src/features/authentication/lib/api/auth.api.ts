@@ -6,8 +6,8 @@ import {
   ILoginResponse,
   IRegisterRequest,
   IRegisterResponse,
-  IVerifyOtpRequest,
-  IVerifyOtpResponse,
+  IVerifyEmailRequest,
+  IVerifyEmailResponse,
 } from "../types/auth";
 import { createAxiosApiClient } from "@/shared/lib/api/axios.api";
 
@@ -23,10 +23,10 @@ export async function createAccount(credentials: ICreateAccountRequest) {
   return res.data;
 }
 
-export async function verifyOtp(credentials: IVerifyOtpRequest) {
+export async function verifyEmail(credentials: IVerifyEmailRequest) {
   const api = createAxiosApiClient();
   console.log(credentials);
-  const res = await api.post<IVerifyOtpResponse>(
+  const res = await api.post<IVerifyEmailResponse>(
     "/api/auth/confirm-email-verification",
     credentials,
   );

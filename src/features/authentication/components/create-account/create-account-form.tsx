@@ -8,7 +8,7 @@ import {
   createAccountSchema,
 } from "../../lib/schemas/auth.schema";
 
-import { Field, FieldLabel } from "@/components/ui/field";
+import { Field, FieldError, FieldLabel } from "@/components/ui/field";
 import useCreateAccount from "../../lib/api/mutations/useCreateAccount";
 import Error from "@/shared/components/error";
 import { Button } from "@/components/ui/button";
@@ -50,15 +50,16 @@ function CreateAccountForm() {
         </FieldLabel>
         <Input
           id="email-to-create-account"
-          className="h-11.5 w-113 rounded-none border-gray-200 placeholder:text-gray-400 placeholder:text-sm placeholder:font-normal focus-visible:ring-0 focus-visible:ring-offset-0 focus-visible:border-gray-200"
+          className="h-11.5 w-113 rounded-none border-gray-200 placeholder:text-gray-400 placeholder:text-sm placeholder:font-normal focus-visible:ring-0 focus-visible:ring-offset-0 focus-visible:border-gray-200 aria-invalid:ring-0 aria-invalid:ring-offset-0"
           type="email"
           placeholder="Enter your email"
+          aria-invalid={!!errors.email}
           {...register("email")}
         />
+        <FieldError errors={[errors.email]} />
       </Field>
 
       {/* Error Handling */}
-      {errors.email && <Error message={errors.email.message} />}
       {createAccountMutation.isError && (
         <Error message={createAccountMutation.error.message} />
       )}

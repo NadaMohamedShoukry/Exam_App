@@ -9,22 +9,22 @@ import {
   InputOTPSlot,
 } from "@/components/ui/input-otp";
 
-import {
-  VerifyOtpFormValues,
-  verifyOtpSchema,
-} from "../../lib/schemas/auth.schema";
-import useVerifyOtp from "../../lib/api/mutations/useVerifyOtp";
 import Error from "@/shared/components/error";
 import useCreateAccount from "../../lib/api/mutations/useCreateAccount";
 import { Button } from "@/components/ui/button";
 import TimerReset from "../timer-reset";
+import {
+  VerifyEmailFormValues,
+  verifyEmailSchema,
+} from "../../lib/schemas/auth.schema";
+import useVerifyEmail from "../../lib/api/mutations/useVerifyEmail";
 
-type VerifyOtpFormProps = {
+type VerifyEmailFormProps = {
   email: string;
 };
-function VerifyOtpForm({ email }: VerifyOtpFormProps) {
+function VerifyEmailForm({ email }: VerifyEmailFormProps) {
   const router = useRouter();
-  const verifyOtoMutation = useVerifyOtp();
+  const verifyEmailMutation = useVerifyEmail();
   const createAccountMutation = useCreateAccount();
   const {
     control,
@@ -32,17 +32,17 @@ function VerifyOtpForm({ email }: VerifyOtpFormProps) {
 
     reset,
     formState: { errors },
-  } = useForm<VerifyOtpFormValues>({
-    resolver: zodResolver(verifyOtpSchema),
+  } = useForm<VerifyEmailFormValues>({
+    resolver: zodResolver(verifyEmailSchema),
     defaultValues: {
       email,
       code: "",
     },
   });
 
-  const onSubmit = async (data: VerifyOtpFormValues) => {
+  const onSubmit = async (data: VerifyEmailFormValues) => {
     console.log("verify inside onSubmit");
-    verifyOtoMutation.mutate(data, {
+    verifyEmailMutation.mutate(data, {
       onSuccess: () => {
         console.log("on success verify");
         router.push(`/register`);
@@ -79,8 +79,8 @@ function VerifyOtpForm({ email }: VerifyOtpFormProps) {
 
       {/* Error Handling */}
       {errors.email && <Error message={errors.email.message} />}
-      {verifyOtoMutation.isError && (
-        <Error message={verifyOtoMutation.error.message} />
+      {verifyEmailMutation.isError && (
+        <Error message={verifyEmailMutation.error.message} />
       )}
 
       {/* Interactive Reset and Timer so it is in a client component*/}
@@ -92,12 +92,12 @@ function VerifyOtpForm({ email }: VerifyOtpFormProps) {
       <Button
         className="mt-6 h-11.5 w-113 rounded-none border border-blue-600 bg-blue-50 hover:bg-blue-100 text-gray-800 text-sm font-medium"
         type="submit"
-        disabled={verifyOtoMutation.isPending}
+        disabled={verifyEmailMutation.isPending}
       >
-        {verifyOtoMutation.isPending ? "Sending..." : "Verify Code"}
+        {verifyEmailMutation.isPending ? "Sending..." : "Verify Code"}
       </Button>
     </form>
   );
 }
 
-export default VerifyOtpForm;
+export default VerifyEmailForm;

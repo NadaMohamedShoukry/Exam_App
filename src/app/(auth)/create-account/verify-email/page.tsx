@@ -1,10 +1,11 @@
-import VerifyOtpForm from "@/features/authentication/components/verify-otp/VerifyOtpForm";
+import VerifyEmailForm from "@/features/authentication/components/create-account/verify-email-form";
+
 import Image from "next/image";
 import Link from "next/link";
 type Props = {
   searchParams: Promise<{ email?: string }>;
 };
-async function VerifyOtpPage({ searchParams }: Props) {
+async function VerifyEmailPage({ searchParams }: Props) {
   const { email } = await searchParams;
   return (
     <div className="flex flex-col items-center justify-center gap-4">
@@ -36,9 +37,9 @@ async function VerifyOtpPage({ searchParams }: Props) {
         </div>
       </div>
 
-      <VerifyOtpForm email={email ?? ""} />
+      <VerifyEmailForm email={email ?? ""} />
     </div>
   );
 }
 
-export default VerifyOtpPage;
+export default VerifyEmailPage;

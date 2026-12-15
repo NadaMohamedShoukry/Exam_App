@@ -6,31 +6,31 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+
 import { Field, FieldLabel, FieldError } from "@/components/ui/field";
 
 import Error from "@/shared/components/error";
 import {
   PasswordFormValues,
   passwordSchema,
-  PersonalInfoFormValues,
-  personalInfoSchema,
+  UserInfoFormValues,
+  userInfoSchema,
 } from "../../lib/schemas/auth.schema";
 import useRegister from "../../lib/api/mutations/useRegister";
 import { REGISTRATION_INFO_KEY } from "../../lib/constants/auth.constant";
 import { signIn } from "next-auth/react";
 import PasswordInput from "../password-input";
-function NewPasswordForm() {
+function PasswordForm() {
   const router = useRouter();
   const registerMutation = useRegister();
   const [signInError, setSignInError] = useState<string | null>(null);
-  const [personalInfo] = useState<PersonalInfoFormValues | null>(() => {
+  const [userInfo] = useState<UserInfoFormValues | null>(() => {
     const savedInfo = sessionStorage.getItem(REGISTRATION_INFO_KEY);
 
     if (!savedInfo) return null;
 
     try {
-      const parsedInfo = personalInfoSchema.safeParse(JSON.parse(savedInfo));
+      const parsedInfo = userInfoSchema.safeParse(JSON.parse(savedInfo));
 
       if (!parsedInfo.success) {
         sessionStorage.removeItem(REGISTRATION_INFO_KEY);
@@ -57,15 +57,15 @@ function NewPasswordForm() {
   });
 
   useEffect(() => {
-    if (!personalInfo) {
-      router.replace("/register");
+    if (!userInfo) {
+      router.replace("/create-account");
     }
-  }, [personalInfo, router]);
+  }, [userInfo, router]);
   const onSubmit = (passwords: PasswordFormValues) => {
-    if (!personalInfo) return;
+    if (!userInfo) return;
 
     const registrationData = {
-      ...personalInfo,
+      ...userInfo,
       ...passwords,
     };
     console.log("registerationData", registrationData);
@@ -86,7 +86,7 @@ function NewPasswordForm() {
             );
             return;
           }
-
+          // TODO: Will remove /student and replace it
           router.replace(result.url ?? "/student");
         } catch {
           setSignInError(
@@ -97,7 +97,7 @@ function NewPasswordForm() {
     });
   };
 
-  if (!personalInfo) return null;
+  if (!userInfo) return null;
 
   return (
     <form
@@ -116,7 +116,7 @@ function NewPasswordForm() {
         <PasswordInput
           id="password"
           placeholder="Enter password"
-          className="h-11.5 w-113 rounded-none border-gray-200 placeholder:text-gray-400 placeholder:text-sm placeholder:font-normal focus-visible:ring-0 focus-visible:ring-offset-0 focus-visible:border-gray-200"
+          className="h-11.5 w-113 rounded-none border-gray-200 placeholder:text-gray-400 aria-invalid:ring-0 aria-invalid:ring-offset-0 placeholder:text-sm placeholder:font-normal focus-visible:ring-0 focus-visible:ring-offset-0 focus-visible:border-gray-200"
           autoComplete="new-password"
           aria-invalid={!!errors.password}
           {...register("password")}
@@ -134,7 +134,7 @@ function NewPasswordForm() {
         <PasswordInput
           id="confirmPassword"
           placeholder="Confirm password"
-          className="h-11.5 w-113 rounded-none border-gray-200 placeholder:text-gray-400 placeholder:text-sm placeholder:font-normal focus-visible:ring-0 focus-visible:ring-offset-0 focus-visible:border-gray-200"
+          className="h-11.5 w-113 rounded-none border-gray-200 placeholder:text-gray-400 aria-invalid:ring-0 aria-invalid:ring-offset-0 placeholder:text-sm placeholder:font-normal focus-visible:ring-0 focus-visible:ring-offset-0 focus-visible:border-gray-200"
           autoComplete="new-password"
           aria-invalid={!!errors.confirmPassword}
           {...register("confirmPassword")}
@@ -157,4 +157,4 @@ function NewPasswordForm() {
   );
 }
 
-export default NewPasswordForm;
+export default PasswordForm;

@@ -1,7 +1,8 @@
-import NewPasswordForm from "@/features/authentication/components/register/new-password-form";
+import PasswordForm from "@/features/authentication/components/create-account/password-form";
+
 import Image from "next/image";
 
-function NewPasswordPage() {
+function PasswordPage() {
   return (
     <div className="flex flex-col items-center justify-center gap-4">
       <Image
@@ -14,10 +15,10 @@ function NewPasswordPage() {
         <h1 className=" text-3xl text-gray-800 font-bold mb-3">
           Create Account
         </h1>
-        <NewPasswordForm />
+        <PasswordForm />
       </div>
     </div>
   );
 }
 
-export default NewPasswordPage;
+export default PasswordPage;
