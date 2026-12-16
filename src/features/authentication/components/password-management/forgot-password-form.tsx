@@ -30,13 +30,15 @@ function ForgotPasswordForm() {
     console.log("i am in");
     const requestData: IForgotPasswordRequest = {
       email: data.email,
-      redirectUrl: `${window.location.origin}/forgot-password/reset-password/create-password`,
+      redirectUrl: `${window.location.origin}/forgot-password/password-reset/new-password`,
     };
 
     forgotPasswordMutation.mutate(requestData, {
       onSuccess: () => {
         console.log("successssss is here ");
-        router.push(`/forgot-password/reset-password`);
+        router.push(
+          `/forgot-password/password-reset?email=${encodeURIComponent(data.email)}`,
+        );
       },
       onError: (error: unknown) => {
         if (error instanceof Error) {
