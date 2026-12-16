@@ -8,6 +8,8 @@ import {
   ILoginResponse,
   IRegisterRequest,
   IRegisterResponse,
+  IResetNewPasswordRequest,
+  IResetNewPasswordResponse,
   IVerifyEmailRequest,
   IVerifyEmailResponse,
 } from "../types/auth";
@@ -62,6 +64,17 @@ export async function forgotPassword(credentials: IForgotPasswordRequest) {
   console.log(credentials);
   const response = await api.post<IForgotPasswordResponse>(
     "/api/auth/forgot-password",
+    credentials,
+  );
+  console.log("Raw Axios response:", response.data);
+  return response.data;
+}
+
+export async function resetNewPassword(credentials: IResetNewPasswordRequest) {
+  const api = createAxiosApiClient();
+  console.log(credentials);
+  const response = await api.post<IResetNewPasswordResponse>(
+    "/api/auth/reset-password",
     credentials,
   );
   console.log("Raw Axios response:", response.data);

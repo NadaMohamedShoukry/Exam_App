@@ -21,6 +21,7 @@ export const userInfoSchema = z.object({
   phone: z.string().min(1, "Phone number is required."),
 });
 
+// TODO: add regex one capital letter one small letter one special char
 export const passwordSchema = z
   .object({
     password: z.string().min(8, "Password must be at least 8 characters."),
@@ -60,3 +61,26 @@ export const forgotPasswordRequestSchema = z.object({
   redirectUrl: z.url(),
 });
 export type ForgotPasswordFormValues = z.infer<typeof forgotPasswordSchema>;
+
+// TODO: add regex one capital letter one small letter one special char
+export const newPasswordSchema = z
+  .object({
+    newPassword: z.string().min(8, "Password must be at least 8 characters."),
+    confirmPassword: z.string().min(1, "Please confirm your password."),
+  })
+  .refine((data) => data.newPassword === data.confirmPassword, {
+    message: "Passwords do not match.",
+    path: ["confirmPassword"],
+  });
+
+export const resetNewPasswordRequestSchema = z
+  .object({
+    token: z.string(),
+    newPassword: z.string().min(8, "Password must be at least 8 characters."),
+    confirmPassword: z.string().min(1, "Please confirm your password."),
+  })
+  .refine((data) => data.newPassword === data.confirmPassword, {
+    message: "Passwords do not match.",
+    path: ["confirmPassword"],
+  });
+export type ResetNewPasswordFormValues = z.infer<typeof newPasswordSchema>;

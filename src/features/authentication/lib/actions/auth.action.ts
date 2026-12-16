@@ -4,15 +4,22 @@ import {
   createAccount,
   forgotPassword,
   register,
+  resetNewPassword,
   verifyEmail,
 } from "../api/auth.api";
-import { ICreateAccountRequest, IForgotPasswordRequest } from "../types/auth";
+import {
+  ICreateAccountRequest,
+  IForgotPasswordRequest,
+  IResetNewPasswordRequest,
+} from "../types/auth";
 import {
   createAccountSchema,
   forgotPasswordRequestSchema,
   forgotPasswordSchema,
+  newPasswordSchema,
   RegisterFormValues,
   registerSchema,
+  resetNewPasswordRequestSchema,
   verifyEmailSchema,
 } from "../schemas/auth.schema";
 
@@ -134,6 +141,35 @@ export async function forgotPasswordAction(values: IForgotPasswordRequest) {
         error instanceof Error
           ? error.message
           : "Unable to send token. Please try again.",
+    };
+  }
+}
+
+export async function resetNewPasswordAction(values: IResetNewPasswordRequest) {
+  const validation = resetNewPasswordRequestSchema.safeParse(values);
+  console.log(validation);
+  if (!validation.success) {
+    console.log(validation.error?.issues);
+    return {
+      success: false,
+      // message: "Please enter a valid email address.",
+      message: validation.error.issues[0].message || "Invalid data!",
+    };
+  }
+
+  try {
+    const res = await resetNewPassword(validation.data);
+    return {
+      success: true,
+      message: res.message || "Password reset successfully.",
+    };
+  } catch (error) {
+    return {
+      success: false,
+      message:
+        error instanceof Error
+          ? error.message
+          : "Unable to reset your password. Please try again.",
     };
   }
 }

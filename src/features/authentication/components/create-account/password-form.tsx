@@ -61,6 +61,7 @@ function PasswordForm() {
       router.replace("/create-account");
     }
   }, [userInfo, router]);
+
   const onSubmit = (passwords: PasswordFormValues) => {
     if (!userInfo) return;
 

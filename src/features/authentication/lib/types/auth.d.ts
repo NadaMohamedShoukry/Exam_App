@@ -60,3 +60,12 @@ export interface IForgotPasswordResponse {
   message: string;
   resetToken: string;
 }
+
+export interface IResetNewPasswordRequest {
+  token: string;
+  newPassword: string;
+  confirmPassword: string;
+}
+export interface IResetNewPasswordResponse {
+  message: string;
+}
