@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Field, FieldLabel, FieldError } from "@/components/ui/field";
 
-import Error from "@/shared/components/error";
+import ErrorMessage from "@/shared/components/error-message";
 import { loginSchema, LoginFormValues } from "../../lib/schemas/auth.schema";
 import Link from "next/link";
 import PasswordInput from "../password-input";
@@ -105,7 +105,7 @@ function LoginForm() {
       >
         Forgot your password?
       </Link>
-      {signInError && <Error message={signInError} />}
+      {signInError && <ErrorMessage message={signInError} />}
 
       <Button
         type="submit"

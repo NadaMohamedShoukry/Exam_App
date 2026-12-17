@@ -9,7 +9,7 @@ import {
   InputOTPSlot,
 } from "@/components/ui/input-otp";
 
-import Error from "@/shared/components/error";
+import ErrorMessage from "@/shared/components/error-message";
 import useCreateAccount from "../../lib/api/mutations/useCreateAccount";
 import { Button } from "@/components/ui/button";
 import TimerReset from "../timer-reset";
@@ -79,9 +79,9 @@ function VerifyEmailForm({ email }: VerifyEmailFormProps) {
       />
 
       {/* Error Handling */}
-      {errors.email && <Error message={errors.email.message} />}
+      {errors.email && <ErrorMessage message={errors.email.message} />}
       {verifyEmailMutation.isError && (
-        <Error message={verifyEmailMutation.error.message} />
+        <ErrorMessage message={verifyEmailMutation.error.message} />
       )}
 
       {/* Interactive Reset and Timer so it is in a client component*/}

@@ -10,7 +10,7 @@ import {
 
 import { Field, FieldError, FieldLabel } from "@/components/ui/field";
 import useCreateAccount from "../../lib/api/mutations/useCreateAccount";
-import Error from "@/shared/components/error";
+import ErrorMessage from "@/shared/components/error-message";
 import { Button } from "@/components/ui/button";
 function CreateAccountForm() {
   const router = useRouter();
@@ -61,7 +61,7 @@ function CreateAccountForm() {
 
       {/* Error Handling */}
       {createAccountMutation.isError && (
-        <Error message={createAccountMutation.error.message} />
+        <ErrorMessage message={createAccountMutation.error.message} />
       )}
 
       <Button

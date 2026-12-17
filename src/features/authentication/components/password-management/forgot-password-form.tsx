@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Field, FieldError, FieldLabel } from "@/components/ui/field";
-import Error from "@/shared/components/error";
+
 import { Button } from "@/components/ui/button";
 import {
   ForgotPasswordFormValues,
@@ -12,6 +12,7 @@ import {
 } from "../../lib/schemas/auth.schema";
 import useForgotPassword from "../../lib/api/mutations/useForgotPassword";
 import { IForgotPasswordRequest } from "../../lib/types/auth";
+import ErrorMessage from "@/shared/components/error-message";
 function ForgotPasswordForm() {
   const router = useRouter();
   const forgotPasswordMutation = useForgotPassword();
@@ -42,7 +43,7 @@ function ForgotPasswordForm() {
       },
       onError: (error: unknown) => {
         if (error instanceof Error) {
-          console.error(error);
+          console.error(error.message);
         } else {
           console.error("An unexpected error occurred:", error);
         }
@@ -72,7 +73,7 @@ function ForgotPasswordForm() {
 
       {/* Error Handling */}
       {forgotPasswordMutation.isError && (
-        <Error message={forgotPasswordMutation.error.message} />
+        <ErrorMessage message={forgotPasswordMutation.error.message} />
       )}
 
       <Button

@@ -16,8 +16,6 @@ import {
 import {
   createAccountSchema,
   forgotPasswordRequestSchema,
-  forgotPasswordSchema,
-  newPasswordSchema,
   RegisterFormValues,
   registerSchema,
   resetNewPasswordRequestSchema,

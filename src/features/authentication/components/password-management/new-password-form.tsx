@@ -1,7 +1,7 @@
 "use client";
 import { Button } from "@/components/ui/button";
 import { Field, FieldLabel, FieldError } from "@/components/ui/field";
-import Error from "@/shared/components/error";
+import ErrorMessage from "@/shared/components/error-message";
 import PasswordInput from "../password-input";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -95,9 +95,9 @@ function NewPasswordForm() {
       </Field>
 
       {resetNewPasswordMutation.isError && (
-        <Error message={resetNewPasswordMutation.error.message} />
+        <ErrorMessage message={resetNewPasswordMutation.error.message} />
       )}
-      {error && <Error message={error} />}
+      {error && <ErrorMessage message={error} />}
       <Button
         type="submit"
         className="mt-6 h-11.5 w-113 rounded-none border border-blue-600 bg-blue-50 hover:bg-blue-100 text-gray-800 text-sm font-medium"

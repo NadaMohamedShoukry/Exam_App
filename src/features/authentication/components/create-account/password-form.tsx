@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 
 import { Field, FieldLabel, FieldError } from "@/components/ui/field";
 
-import Error from "@/shared/components/error";
+import ErrorMessage from "@/shared/components/error-message";
 import {
   PasswordFormValues,
   passwordSchema,
@@ -135,9 +135,9 @@ function PasswordForm() {
       </Field>
 
       {registerMutation.isError && (
-        <Error message={registerMutation.error.message} />
+        <ErrorMessage message={registerMutation.error.message} />
       )}
-      {signInError && <Error message={signInError} />}
+      {signInError && <ErrorMessage message={signInError} />}
       <Button
         type="submit"
         className="mt-6 h-11.5 w-113 rounded-none border border-blue-600 bg-blue-50 hover:bg-blue-100 text-gray-800 text-sm font-medium"
