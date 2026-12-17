@@ -36,7 +36,7 @@ export const passwordSchema = z
       .regex(/[A-Z]/, "Password must contain at least one uppercase letter.")
       .regex(/[a-z]/, "Password must contain at least one lowercase letter.")
       .regex(
-        /[^A-Za-z0-9]/,
+        /[^A-Za-z0-9\s]/,
         "Password must contain at least one special character.",
       ),
     confirmPassword: z.string().min(1, "Please confirm your password."),
@@ -86,7 +86,7 @@ export const newPasswordSchema = z
       .regex(/[A-Z]/, "Password must contain at least one uppercase letter.")
       .regex(/[a-z]/, "Password must contain at least one lowercase letter.")
       .regex(
-        /[^A-Za-z0-9]/,
+        /[^A-Za-z0-9\s]/,
         "Password must contain at least one special character.",
       ),
     confirmPassword: z.string().min(1, "Please confirm your password."),
