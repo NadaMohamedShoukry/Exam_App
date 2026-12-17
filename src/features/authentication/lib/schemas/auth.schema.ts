@@ -30,7 +30,15 @@ export const userInfoSchema = userInfoFormSchema.extend({
 // Validates the password form.
 export const passwordSchema = z
   .object({
-    password: z.string().min(8, "Password must be at least 8 characters."),
+    password: z
+      .string()
+      .min(8, "Password must be at least 8 characters.")
+      .regex(/[A-Z]/, "Password must contain at least one uppercase letter.")
+      .regex(/[a-z]/, "Password must contain at least one lowercase letter.")
+      .regex(
+        /[^A-Za-z0-9]/,
+        "Password must contain at least one special character.",
+      ),
     confirmPassword: z.string().min(1, "Please confirm your password."),
   })
   .refine((data) => data.password === data.confirmPassword, {
@@ -72,7 +80,15 @@ export type ForgotPasswordFormValues = z.infer<typeof forgotPasswordSchema>;
 // TODO: add regex one capital letter one small letter one special char
 export const newPasswordSchema = z
   .object({
-    newPassword: z.string().min(8, "Password must be at least 8 characters."),
+    newPassword: z
+      .string()
+      .min(8, "Password must be at least 8 characters.")
+      .regex(/[A-Z]/, "Password must contain at least one uppercase letter.")
+      .regex(/[a-z]/, "Password must contain at least one lowercase letter.")
+      .regex(
+        /[^A-Za-z0-9]/,
+        "Password must contain at least one special character.",
+      ),
     confirmPassword: z.string().min(1, "Please confirm your password."),
   })
   .refine((data) => data.newPassword === data.confirmPassword, {
@@ -83,8 +99,7 @@ export const newPasswordSchema = z
 export const resetNewPasswordRequestSchema = z
   .object({
     token: z.string(),
-    newPassword: z.string().min(8, "Password must be at least 8 characters."),
-    confirmPassword: z.string().min(1, "Please confirm your password."),
+    ...newPasswordSchema.shape,
   })
   .refine((data) => data.newPassword === data.confirmPassword, {
     message: "Passwords do not match.",

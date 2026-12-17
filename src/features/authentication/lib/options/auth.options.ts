@@ -17,7 +17,7 @@ export const authOptions: NextAuthOptions = {
           type: "password",
         },
       },
-
+      // Gets the user and token from Express.
       async authorize(credentials) {
         console.log("Credentials received:", {
           username: credentials?.username,
@@ -55,6 +55,7 @@ export const authOptions: NextAuthOptions = {
   },
 
   callbacks: {
+    // Stores the role and user information in the JWT.
     async jwt({ token, user }) {
       if (user) {
         token.token = user.token;
@@ -71,7 +72,7 @@ export const authOptions: NextAuthOptions = {
 
       return token;
     },
-
+    // Transfers the user information into the session.
     async session({ session, token }) {
       if (session.user) {
         session.user.id = token.id;

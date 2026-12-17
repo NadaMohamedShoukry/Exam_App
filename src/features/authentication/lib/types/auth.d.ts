@@ -23,6 +23,7 @@ export interface IRegisterRequest {
   lastName: string;
   phone: string;
 }
+export type IRole = "ADMIN" | "USER";
 export interface IUser {
   id: string;
   username: string;
@@ -33,7 +34,7 @@ export interface IUser {
   profilePhoto?: string | null;
   emailVerified: boolean;
   phoneVerified: boolean;
-  role: "ADMIN" | "USER";
+  role: IRole;
   createdAt: string;
   updatedAt: string;
 }

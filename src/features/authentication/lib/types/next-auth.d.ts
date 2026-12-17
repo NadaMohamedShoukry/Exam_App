@@ -1,4 +1,5 @@
 import type { DefaultSession } from "next-auth";
+import { IRole } from "./auth";
 
 declare module "next-auth" {
   interface User {
@@ -10,7 +11,7 @@ declare module "next-auth" {
     profilePhoto?: string | null;
     emailVerified: boolean | null | Date;
     phoneVerified: boolean;
-    role: string;
+    role: IRole;
   }
 
   interface Session {
@@ -23,7 +24,7 @@ declare module "next-auth" {
       profilePhoto?: string | null;
       emailVerified: boolean | null | Date;
       phoneVerified: boolean;
-      role: string;
+      role: IRole;
     } & DefaultSession["user"];
   }
 }
@@ -32,7 +33,7 @@ declare module "next-auth/jwt" {
   interface JWT {
     token: string;
     id: string;
-    role: string;
+    role: IRole;
     username: string;
     phone: string;
     firstName: string;
