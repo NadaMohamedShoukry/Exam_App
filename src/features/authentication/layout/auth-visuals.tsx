@@ -1,5 +1,5 @@
 import { Code, Folder } from "lucide-react";
-import { PLATFORM_OBJECTIVES } from "../lib/constants/PlatformObjective.constant";
+import { PLATFORM_OBJECTIVES } from "../lib/constants/platform-objective.constant";
 import PlatformObjectivesCard from "../components/platform-objectives-card";
 
 function AuthVisuals() {

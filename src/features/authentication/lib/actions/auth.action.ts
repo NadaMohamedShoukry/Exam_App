@@ -11,6 +11,7 @@ import {
   ICreateAccountRequest,
   IForgotPasswordRequest,
   IResetNewPasswordRequest,
+  IVerifyEmailRequest,
 } from "../types/auth";
 import {
   createAccountSchema,
@@ -52,7 +53,7 @@ export async function createAccountAction(values: ICreateAccountRequest) {
   }
 }
 
-export async function verifyEmailAction(values: ICreateAccountRequest) {
+export async function verifyEmailAction(values: IVerifyEmailRequest) {
   console.log("2. Action started:", values);
 
   const validation = verifyEmailSchema.safeParse(values);

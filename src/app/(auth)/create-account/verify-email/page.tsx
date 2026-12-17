@@ -2,10 +2,10 @@ import VerifyEmailForm from "@/features/authentication/components/create-account
 
 import Image from "next/image";
 import Link from "next/link";
-type Props = {
+type VerifyEmailPageProps = {
   searchParams: Promise<{ email?: string }>;
 };
-async function VerifyEmailPage({ searchParams }: Props) {
+async function VerifyEmailPage({ searchParams }: VerifyEmailPageProps) {
   const { email } = await searchParams;
   return (
     <div className="flex flex-col items-center justify-center gap-4">

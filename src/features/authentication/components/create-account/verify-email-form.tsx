@@ -52,6 +52,7 @@ function VerifyEmailForm({ email }: VerifyEmailFormProps) {
   const handleReset = async () => {
     createAccountMutation.mutate({ email });
     reset({ email: "", code: "" });
+    verifyEmailMutation.reset();
   };
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4">

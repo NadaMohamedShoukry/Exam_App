@@ -13,7 +13,6 @@ import Error from "@/shared/components/error";
 import {
   PasswordFormValues,
   passwordSchema,
-  UserInfoFormValues,
   userInfoSchema,
 } from "../../lib/schemas/auth.schema";
 import useRegister from "../../lib/api/mutations/useRegister";
@@ -24,25 +23,6 @@ function PasswordForm() {
   const router = useRouter();
   const registerMutation = useRegister();
   const [signInError, setSignInError] = useState<string | null>(null);
-  const [userInfo] = useState<UserInfoFormValues | null>(() => {
-    const savedInfo = sessionStorage.getItem(REGISTRATION_INFO_KEY);
-
-    if (!savedInfo) return null;
-
-    try {
-      const parsedInfo = userInfoSchema.safeParse(JSON.parse(savedInfo));
-
-      if (!parsedInfo.success) {
-        sessionStorage.removeItem(REGISTRATION_INFO_KEY);
-        return null;
-      }
-
-      return parsedInfo.data;
-    } catch {
-      sessionStorage.removeItem(REGISTRATION_INFO_KEY);
-      return null;
-    }
-  });
 
   const {
     register,
@@ -57,16 +37,29 @@ function PasswordForm() {
   });
 
   useEffect(() => {
-    if (!userInfo) {
+    const savedInfo = sessionStorage.getItem(REGISTRATION_INFO_KEY);
+    if (!savedInfo) {
       router.replace("/create-account");
     }
-  }, [userInfo, router]);
+  }, [router]);
 
   const onSubmit = (passwords: PasswordFormValues) => {
-    if (!userInfo) return;
+    const savedInfo = sessionStorage.getItem(REGISTRATION_INFO_KEY);
+
+    if (!savedInfo) {
+      router.replace("/create-account");
+      return;
+    }
+
+    const parsedInfo = userInfoSchema.safeParse(JSON.parse(savedInfo));
+
+    if (!parsedInfo.success) {
+      router.replace("/register");
+      return;
+    }
 
     const registrationData = {
-      ...userInfo,
+      ...parsedInfo.data,
       ...passwords,
     };
     console.log("registerationData", registrationData);
@@ -97,8 +90,6 @@ function PasswordForm() {
       },
     });
   };
-
-  if (!userInfo) return null;
 
   return (
     <form

@@ -27,11 +27,11 @@ function CreateAccountForm() {
   });
 
   const onSubmit = async (data: CreateAccountFormValues) => {
-    console.log("i am in");
     createAccountMutation.mutate(data, {
       onSuccess: () => {
-        console.log("successssss is here ");
-        router.push(`/verify-otp?email=${encodeURIComponent(data.email)}`);
+        router.push(
+          `/create-account/verify-email?email=${encodeURIComponent(data.email)}`,
+        );
       },
       onError: (error) => {
         console.error(error.message);
