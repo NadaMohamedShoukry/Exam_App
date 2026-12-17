@@ -8,14 +8,17 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import {
   UserInfoFormValues,
-  userInfoSchema,
+  userInfoFormSchema,
 } from "../../lib/schemas/auth.schema";
 import { REGISTRATION_INFO_KEY } from "../../lib/constants/auth.constant";
 import { useEffect } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 
 function UserInfoForm() {
   const router = useRouter();
+
+  const searchParams = useSearchParams();
+  const email = searchParams.get("email");
 
   const {
     register,
@@ -23,12 +26,11 @@ function UserInfoForm() {
     reset,
     formState: { errors },
   } = useForm<UserInfoFormValues>({
-    resolver: zodResolver(userInfoSchema),
+    resolver: zodResolver(userInfoFormSchema),
     defaultValues: {
       firstName: "",
       lastName: "",
       username: "",
-      email: "",
       phone: "",
     },
   });
@@ -39,7 +41,7 @@ function UserInfoForm() {
     if (!savedInfo) return;
 
     try {
-      const parsedInfo = userInfoSchema.safeParse(JSON.parse(savedInfo));
+      const parsedInfo = userInfoFormSchema.safeParse(JSON.parse(savedInfo));
 
       if (parsedInfo.success) {
         reset(parsedInfo.data);
@@ -51,10 +53,22 @@ function UserInfoForm() {
     }
   }, [reset]);
 
-  const onSubmit = (values: UserInfoFormValues) => {
-    sessionStorage.setItem(REGISTRATION_INFO_KEY, JSON.stringify(values));
+  const onSubmit = (userInfo: UserInfoFormValues) => {
+    if (!email) {
+      router.replace("create-account");
+      return;
+    }
+    const registerationInfo = {
+      email,
+      ...userInfo,
+    };
+
+    sessionStorage.setItem(
+      REGISTRATION_INFO_KEY,
+      JSON.stringify(registerationInfo),
+    );
     //TODO: Check this
-    router.push("register/password");
+    router.push(`register/password?email=${encodeURIComponent(email)}`);
   };
 
   return (
@@ -110,25 +124,6 @@ function UserInfoForm() {
           {...register("username")}
         />
         <FieldError errors={[errors.username]} />
-      </Field>
-
-      <Field className="gap-px">
-        <FieldLabel
-          htmlFor="email"
-          className="font-medium text-[16px] text-gray-800"
-        >
-          Email <span className="text-red-500">*</span>
-        </FieldLabel>
-        <Input
-          id="email"
-          type="email"
-          placeholder="Email"
-          className="h-11.5 w-113 rounded-none border-gray-200 placeholder:text-gray-400 aria-invalid:ring-0 aria-invalid:ring-offset-0 placeholder:text-sm placeholder:font-normal focus-visible:ring-0 focus-visible:ring-offset-0 focus-visible:border-gray-200"
-          autoComplete="email"
-          aria-invalid={!!errors.email}
-          {...register("email")}
-        />
-        <FieldError errors={[errors.email]} />
       </Field>
 
       <Field className="gap-px">

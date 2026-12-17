@@ -13,15 +13,21 @@ export const verifyEmailSchema = z.object({
 
 export type VerifyEmailFormValues = z.infer<typeof verifyEmailSchema>;
 
-export const userInfoSchema = z.object({
+// Validates fields entered in the personal information form.
+export const userInfoFormSchema = z.object({
   username: z.string().min(3, "Username must be at least 3 characters."),
-  email: z.email("Please enter a valid email address."),
   firstName: z.string().min(1, "First name is required."),
   lastName: z.string().min(1, "Last name is required."),
   phone: z.string().min(1, "Phone number is required."),
 });
 
+// Validates personal information plus email.
+export const userInfoSchema = userInfoFormSchema.extend({
+  email: z.email("Invalid email address."),
+});
+
 // TODO: add regex one capital letter one small letter one special char
+// Validates the password form.
 export const passwordSchema = z
   .object({
     password: z.string().min(8, "Password must be at least 8 characters."),
@@ -32,17 +38,18 @@ export const passwordSchema = z
     path: ["confirmPassword"],
   });
 
-export const registerSchema = userInfoSchema
+// Validates the complete registration request.
+export const registerSchema = userInfoFormSchema
   .extend({
-    password: z.string().min(8, "Password must be at least 8 characters."),
-    confirmPassword: z.string().min(1, "Please confirm your password."),
+    email: z.email("Invalid email address."),
+    ...passwordSchema.shape, // get the passwords object field from passwordSchema
   })
   .refine((data) => data.password === data.confirmPassword, {
     message: "Passwords do not match.",
     path: ["confirmPassword"],
   });
 
-export type UserInfoFormValues = z.infer<typeof userInfoSchema>;
+export type UserInfoFormValues = z.infer<typeof userInfoFormSchema>;
 export type PasswordFormValues = z.infer<typeof passwordSchema>;
 export type RegisterFormValues = z.infer<typeof registerSchema>;
 

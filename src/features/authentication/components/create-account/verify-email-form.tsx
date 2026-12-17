@@ -46,7 +46,7 @@ function VerifyEmailForm({ email }: VerifyEmailFormProps) {
     verifyEmailMutation.mutate(data, {
       onSuccess: () => {
         console.log("on success verify");
-        router.push(`/register`);
+        router.push(`/register?email=${encodeURIComponent(data.email)}`);
       },
       onError: (error: unknown) => {
         if (error instanceof Error) {
