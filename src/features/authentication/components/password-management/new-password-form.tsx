@@ -17,11 +17,14 @@ import { useRouter } from "next/navigation";
 
 function NewPasswordForm() {
   const router = useRouter();
+
   const [error, setError] = useState<string>("");
+
   const searchParams = useSearchParams();
   const token = searchParams.get("token");
-  console.log("token", token);
+
   const resetNewPasswordMutation = useResetPassword();
+
   const {
     register,
     handleSubmit,
@@ -48,6 +51,13 @@ function NewPasswordForm() {
       onSuccess: async () => {
         // Navigate to login and replace the current history
         router.replace("/");
+      },
+      onError: (error: unknown) => {
+        if (error instanceof Error) {
+          console.error(error.message);
+        } else {
+          console.error("An unexpected error occurred:", error);
+        }
       },
     });
   };
@@ -94,10 +104,12 @@ function NewPasswordForm() {
         <FieldError errors={[errors.confirmPassword]} />
       </Field>
 
+      {/* Error Handling */}
       {resetNewPasswordMutation.isError && (
         <ErrorMessage message={resetNewPasswordMutation.error.message} />
       )}
       {error && <ErrorMessage message={error} />}
+
       <Button
         type="submit"
         className="mt-6 h-11.5 w-113 rounded-none border border-blue-600 bg-blue-50 hover:bg-blue-100 text-gray-800 text-sm font-medium"

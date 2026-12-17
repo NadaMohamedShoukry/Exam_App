@@ -15,7 +15,9 @@ import { IForgotPasswordRequest } from "../../lib/types/auth";
 import ErrorMessage from "@/shared/components/error-message";
 function ForgotPasswordForm() {
   const router = useRouter();
+
   const forgotPasswordMutation = useForgotPassword();
+
   const {
     register,
     handleSubmit,

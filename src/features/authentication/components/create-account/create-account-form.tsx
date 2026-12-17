@@ -14,7 +14,9 @@ import ErrorMessage from "@/shared/components/error-message";
 import { Button } from "@/components/ui/button";
 function CreateAccountForm() {
   const router = useRouter();
+
   const createAccountMutation = useCreateAccount();
+
   const {
     register,
     handleSubmit,
@@ -33,8 +35,12 @@ function CreateAccountForm() {
           `/create-account/verify-email?email=${encodeURIComponent(data.email)}`,
         );
       },
-      onError: (error) => {
-        console.error(error.message);
+      onError: (error: unknown) => {
+        if (error instanceof Error) {
+          console.error(error.message);
+        } else {
+          console.error("An unexpected error occurred:", error);
+        }
       },
     });
   };

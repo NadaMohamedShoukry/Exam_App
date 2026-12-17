@@ -24,12 +24,13 @@ type VerifyEmailFormProps = {
 };
 function VerifyEmailForm({ email }: VerifyEmailFormProps) {
   const router = useRouter();
+
   const verifyEmailMutation = useVerifyEmail();
   const createAccountMutation = useCreateAccount();
+
   const {
     control,
     handleSubmit,
-
     reset,
     formState: { errors },
   } = useForm<VerifyEmailFormValues>({
@@ -47,13 +48,22 @@ function VerifyEmailForm({ email }: VerifyEmailFormProps) {
         console.log("on success verify");
         router.push(`/register`);
       },
+      onError: (error: unknown) => {
+        if (error instanceof Error) {
+          console.error(error.message);
+        } else {
+          console.error("An unexpected error occurred:", error);
+        }
+      },
     });
   };
+
   const handleReset = async () => {
     createAccountMutation.mutate({ email });
     reset({ email: "", code: "" });
     verifyEmailMutation.reset();
   };
+
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4">
       <Controller
