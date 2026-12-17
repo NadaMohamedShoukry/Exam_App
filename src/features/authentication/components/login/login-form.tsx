@@ -42,14 +42,14 @@ function LoginForm() {
         username: data.username,
         password: data.password,
         redirect: false,
-        callbackUrl: "/register",
+        callbackUrl: "/student", //TODO: Will redirect based on role
       });
       console.log("NextAuth signIn result:", result);
       if (!result?.ok || result.error) {
         setSignInError("Invalid username or password.");
         return;
       }
-
+      //TODO: Will redirect based on role
       router.replace(result.url ?? "/student");
     } catch {
       setSignInError("Something went wrong. Please try again.");

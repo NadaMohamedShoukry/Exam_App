@@ -66,13 +66,15 @@ function PasswordForm() {
 
     registerMutation.mutate(registrationData, {
       onSuccess: async () => {
+        // Remove registeration info
         sessionStorage.removeItem(REGISTRATION_INFO_KEY);
+        // Try automatic login after registeration
         try {
           const result = await signIn("credentials", {
-            email: registrationData.email,
+            username: registrationData.username,
             password: registrationData.password,
             redirect: false,
-            callbackUrl: "/student",
+            callbackUrl: "/student", //TODO: Will redirect based on role
           });
           if (!result?.ok) {
             setSignInError(
@@ -80,6 +82,7 @@ function PasswordForm() {
             );
             return;
           }
+          //TODO: Will redirect based on role
           // TODO: Will remove /student and replace it
           router.replace(result.url ?? "/student");
         } catch {
