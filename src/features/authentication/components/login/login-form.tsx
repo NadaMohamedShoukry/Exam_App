@@ -14,6 +14,7 @@ import ErrorMessage from "@/shared/components/error-message";
 import { loginSchema, LoginFormValues } from "../../lib/schemas/auth.schema";
 import Link from "next/link";
 import PasswordInput from "../password-input";
+import { getDashboardRoute } from "@/features/authorization/lib/get-dashboard-route";
 
 function LoginForm() {
   const router = useRouter();
@@ -42,15 +43,19 @@ function LoginForm() {
         username: data.username,
         password: data.password,
         redirect: false,
-        callbackUrl: "/student", //TODO: Will redirect based on role
       });
       console.log("NextAuth signIn result:", result);
       if (!result?.ok || result.error) {
         setSignInError("Invalid username or password.");
         return;
       }
-      //TODO: Will redirect based on role
-      router.replace(result.url ?? "/student");
+      const response = await fetch("/api/auth/session");
+      const session = await response.json();
+
+      if (session?.user?.role) {
+        router.replace(getDashboardRoute(session.user.role));
+        router.refresh();
+      }
     } catch {
       setSignInError("Something went wrong. Please try again.");
     } finally {

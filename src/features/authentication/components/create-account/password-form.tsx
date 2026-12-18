@@ -19,6 +19,7 @@ import useRegister from "../../lib/api/mutations/useRegister";
 import { REGISTRATION_INFO_KEY } from "../../lib/constants/auth.constant";
 import { signIn } from "next-auth/react";
 import PasswordInput from "../password-input";
+import { getDashboardRoute } from "@/features/authorization/lib/get-dashboard-route";
 function PasswordForm() {
   const router = useRouter();
   const registerMutation = useRegister();
@@ -74,7 +75,6 @@ function PasswordForm() {
             username: registrationData.username,
             password: registrationData.password,
             redirect: false,
-            callbackUrl: "/student", //TODO: Will redirect based on role
           });
           if (!result?.ok) {
             setSignInError(
@@ -82,9 +82,13 @@ function PasswordForm() {
             );
             return;
           }
-          //TODO: Will redirect based on role
-          // TODO: Will remove /student and replace it
-          router.replace(result.url ?? "/student");
+          const response = await fetch("/api/auth/session");
+          const session = await response.json();
+
+          if (session?.user?.role) {
+            router.replace(getDashboardRoute(session.user.role));
+            router.refresh();
+          }
         } catch {
           setSignInError(
             "Your account was created, but automatic login failed. Please log in.",
