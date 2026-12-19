@@ -1,6 +1,15 @@
 import LoginForm from "@/features/authentication/components/login/login-form";
+import { getSessionUser } from "@/features/authorization/lib/authorizaion";
+import { getDashboardRoute } from "@/features/authorization/lib/get-dashboard-route";
 import Link from "next/link";
-function LoginPage() {
+import { redirect } from "next/navigation";
+async function LoginPage() {
+  // When a user tries to access login while already authenticated
+  const user = await getSessionUser();
+  if (user) {
+    redirect(getDashboardRoute(user.role));
+  }
+
   return (
     <div className="flex flex-col gap-4">
       <h1 className="text-3xl text-gray-800 font-bold">Login</h1>
