@@ -1,25 +1,24 @@
 import { Button } from "@/components/ui/button";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, LucideIcon } from "lucide-react";
 import Link from "next/link";
 
 interface DashboardPageHeadingProps {
   title: string;
-  description?: string;
+  icon?: LucideIcon;
   backHref?: string;
 }
 function UserDashboardPageHeading({
   title,
-  description,
+  icon: Icon,
   backHref,
 }: DashboardPageHeadingProps) {
   return (
     <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-      <div className="space-y-1">
-        <h1 className="text-2xl font-semibold tracking-tight text-gray-900">
+      <div className="flex items-center gap-4 p-4 h-19.25 w-full bg-blue-600">
+        {Icon && <Icon className="size-11.25 text-white" />}
+        <h1 className="text-[32px] font-semibold tracking-tight text-white">
           {title}
         </h1>
-
-        {description && <p className="text-sm text-gray-500">{description}</p>}
       </div>
 
       {backHref && (

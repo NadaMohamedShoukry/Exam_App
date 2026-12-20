@@ -5,10 +5,10 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 async function LoginPage() {
   // When a user tries to access login while already authenticated
-  const user = await getSessionUser();
-  if (user) {
-    redirect(getDashboardRoute(user.role));
-  }
+  // const user = await getSessionUser();
+  // if (user) {
+  //   redirect(getDashboardRoute(user.role));
+  // }
 
   return (
     <div className="flex flex-col gap-4">
