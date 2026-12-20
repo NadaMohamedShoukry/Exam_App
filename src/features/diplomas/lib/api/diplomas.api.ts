@@ -24,10 +24,10 @@ export async function getDiplomaById(
   diplomaId: string,
 ): Promise<GetDiplomaByIdResponse> {
   const api = createAxiosApiClient(accessToken);
-
+  console.log("inside get diploma id ");
   const response = await api.get<GetDiplomaByIdResponse>(
-    `/diplomas/${encodeURIComponent(diplomaId)}`,
+    `api/diplomas/${encodeURIComponent(diplomaId)}`,
   );
-
+  console.log(response.data);
   return response.data;
 }

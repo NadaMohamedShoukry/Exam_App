@@ -1,3 +1,5 @@
+import { Exam } from "@/features/exams/lib/types/exams";
+
 export interface Diploma {
   id: string;
   title: string;
@@ -6,6 +8,7 @@ export interface Diploma {
   immutable: boolean;
   createdAt: string;
   updatedAt: string;
+  exams: Exam[];
 }
 
 export interface PaginationMetadata {
@@ -34,5 +37,5 @@ export interface GetDiplomasParams {
 }
 
 export interface GetDiplomaByIdResponse {
-  diploma: Diploma;
+  payload: { diploma: Diploma };
 }

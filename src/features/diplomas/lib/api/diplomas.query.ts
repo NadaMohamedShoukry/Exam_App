@@ -30,15 +30,16 @@ export async function fetchDiplomas(
 export async function fetchDiplomaById(
   diplomaId: string,
 ): Promise<GetDiplomaByIdResponse> {
+  console.log("before");
   const response = await fetch(
     `/api/diplomas/${encodeURIComponent(diplomaId)}`,
   );
-
+  console.log("after");
   const result = await response.json();
 
   if (!response.ok) {
     throw new Error(result.message ?? "Failed to fetch diploma");
   }
-
+  console.log(result);
   return result;
 }

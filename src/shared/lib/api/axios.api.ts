@@ -31,9 +31,10 @@ export const createAxiosApiClient = (accessToken?: string) => {
           error.message ||
           "Something went wrong";
 
-        return Promise.reject(new Error(message));
+        // return Promise.reject(new Error(message));
       }
-
+      console.error("Backend response:", error.response?.data);
+      console.error("Backend status:", error.response?.status);
       return Promise.reject(error);
     },
   );
