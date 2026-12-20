@@ -9,8 +9,7 @@ function UserDashboardHeader() {
       <div className="flex items-center gap-3">
         <UserMobileDashboard />
         <div className="min-w-0">
-          {/* <DashboardBreadcrumbs /> */}
-          diplomas
+          <DashboardBreadcrumbs />
         </div>
       </div>
     </header>
