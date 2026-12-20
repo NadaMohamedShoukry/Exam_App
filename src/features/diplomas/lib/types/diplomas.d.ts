@@ -32,3 +32,7 @@ export interface GetDiplomasParams {
   immutable?: boolean;
   search?: string; // Diploma title and description
 }
+
+export interface GetDiplomaByIdResponse {
+  diploma: Diploma;
+}

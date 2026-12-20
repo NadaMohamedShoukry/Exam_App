@@ -1,4 +1,8 @@
-import { GetDiplomasParams, GetDiplomasResponse } from "../types/diplomas";
+import {
+  GetDiplomaByIdResponse,
+  GetDiplomasParams,
+  GetDiplomasResponse,
+} from "../types/diplomas";
 
 export async function fetchDiplomas(
   params: GetDiplomasParams,
@@ -18,6 +22,22 @@ export async function fetchDiplomas(
 
   if (!response.ok) {
     throw new Error(result.message ?? "Failed to fetch diplomas");
+  }
+
+  return result;
+}
+
+export async function fetchDiplomaById(
+  diplomaId: string,
+): Promise<GetDiplomaByIdResponse> {
+  const response = await fetch(
+    `/api/diplomas/${encodeURIComponent(diplomaId)}`,
+  );
+
+  const result = await response.json();
+
+  if (!response.ok) {
+    throw new Error(result.message ?? "Failed to fetch diploma");
   }
 
   return result;
