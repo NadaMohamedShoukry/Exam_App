@@ -67,13 +67,13 @@ function UserDiplomaExamsList({ diplomaId }: UserDiplomaExamsListProps) {
   const exams = data?.pages.flatMap((page) => page.payload.data) ?? [];
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-8 bg-white">
       {exams.length === 0 ? (
         <p className="text-center text-gray-500 font-bold">
           No diploma exams found.
         </p>
       ) : (
-        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="flex flex-col gap-4 p-6 ">
           {exams.map((exam) => (
             <UserExamCard key={exam.id} exam={exam} />
           ))}
