@@ -3,7 +3,6 @@
 import useDiplomaById from "@/features/diplomas/lib/api/queries/useDiplomaById";
 import UserDashboardPageHeading from "@/features/user-dashboard/components/user-dashboard-page-heading";
 import UserDiplomaExamsList from "./user-diploma-exams-list";
-import DashboardBreadcrumbs from "@/shared/layout/dashboard-breadcrumbs";
 
 interface UserDiplomaExamsPageProps {
   diplomaId: string;
@@ -23,7 +22,10 @@ function UserDiplomaExamsPage({ diplomaId }: UserDiplomaExamsPageProps) {
 
   return (
     <div className="space-y-6">
-      <UserDashboardPageHeading title={`${diploma?.title} Exams`} />
+      <UserDashboardPageHeading
+        title={`${diploma?.title} Exams`}
+        showBackButton={true}
+      />
 
       <UserDiplomaExamsList diplomaId={diplomaId} />
     </div>
