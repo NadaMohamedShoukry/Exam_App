@@ -1,14 +1,28 @@
 "use server";
 
 import { getServerSession } from "next-auth";
-import { updateAccount } from "../api/account.api";
-import { UpdateAccountRequest } from "../types/account";
+import {
+  changeEmailRequest,
+  updateAccount,
+  verifyOtp,
+} from "../api/account.api";
+import {
+  IChangeEmailRequest,
+  IUpdateAccountRequest,
+  IVerifyOtpRequest,
+} from "../types/account";
 import { authOptions } from "@/features/authentication/lib/options/auth.options";
 import { getAccessToken } from "@/features/authorization/lib/get-access-token";
+import {
+  changeEmailRequestSchema,
+  userAccountRequestFormSchema,
+  verifyOtpSchema,
+} from "../schemas/user-account.schema";
+import { IVerifyEmailRequest } from "@/features/authentication/lib/types/auth";
 
-export async function updateAccountAction(userData: UpdateAccountRequest) {
+export async function updateAccountAction(userData: IUpdateAccountRequest) {
   try {
-    // 1 - Authenticated or not
+    //  Authenticated or not
     const session = await getServerSession(authOptions);
     console.log("Session", session);
     const sessionToken = await getAccessToken();
@@ -20,6 +34,19 @@ export async function updateAccountAction(userData: UpdateAccountRequest) {
       };
     }
 
+    // Validation
+    const validation = userAccountRequestFormSchema.safeParse(userData);
+    console.log(validation);
+    if (!validation.success) {
+      console.log(validation.error?.issues);
+      return {
+        success: false,
+        // message: "Please enter a valid email address.",
+        message: validation.error.issues[0].message || "Invalid data!",
+      };
+    }
+
+    // Send request to api function
     const response = await updateAccount(sessionToken, userData);
 
     return {
@@ -34,6 +61,92 @@ export async function updateAccountAction(userData: UpdateAccountRequest) {
         error instanceof Error
           ? error.message
           : "Failed to update account data.",
+    };
+  }
+}
+
+export async function changeEmailRequestAction(userData: IChangeEmailRequest) {
+  try {
+    //  Authenticated or not
+    const session = await getServerSession(authOptions);
+
+    const sessionToken = await getAccessToken();
+
+    if (!session?.user || !sessionToken) {
+      return {
+        success: false,
+        message: "Unauthorized",
+      };
+    }
+
+    // Validation
+    const validation = changeEmailRequestSchema.safeParse(userData);
+    console.log(validation);
+    if (!validation.success) {
+      console.log(validation.error?.issues);
+      return {
+        success: false,
+        // message: "Please enter a valid email address.",
+        message: validation.error.issues[0].message || "Invalid data!",
+      };
+    }
+
+    // Sending request to api function
+    const response = await changeEmailRequest(sessionToken, userData);
+    return {
+      success: true,
+      data: response,
+      message: response.message ?? "Verification code sent successfully",
+    };
+  } catch (error) {
+    return {
+      success: false,
+      message:
+        error instanceof Error
+          ? error.message
+          : "Failed to send verification code.",
+    };
+  }
+}
+
+export async function verifyOtpAction(code: IVerifyOtpRequest) {
+  try {
+    //  Authenticated or not
+    const session = await getServerSession(authOptions);
+
+    const sessionToken = await getAccessToken();
+
+    if (!session?.user || !sessionToken) {
+      return {
+        success: false,
+        message: "Unauthorized",
+      };
+    }
+
+    // Validation
+    const validation = verifyOtpSchema.safeParse(code);
+    console.log(validation);
+    if (!validation.success) {
+      console.log(validation.error?.issues);
+      return {
+        success: false,
+        // message: "Please enter a valid email address.",
+        message: validation.error.issues[0].message || "Invalid data!",
+      };
+    }
+
+    // Sending request to api function
+    const response = await verifyOtp(sessionToken, code);
+    return {
+      success: true,
+      data: response,
+      message: response.message ?? "Email changed successfully",
+    };
+  } catch (error) {
+    return {
+      success: false,
+      message:
+        error instanceof Error ? error.message : "Failed to change email.",
     };
   }
 }

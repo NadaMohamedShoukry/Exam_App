@@ -1,4 +1,6 @@
-export interface UserAccount {
+import { IUser } from "@/features/authentication/lib/types/auth";
+
+export interface IUserAccount {
   id: string;
   username: string;
   email: string;
@@ -13,17 +15,35 @@ export interface UserAccount {
   updatedAt: string;
 }
 
-export interface GetAccountResponse {
+export interface IGetAccountResponse {
   status: boolean;
   code: number;
   payload: {
-    user: UserAccount;
+    user: IUserAccount;
   };
 }
 
-export interface UpdateAccountRequest {
+export interface IUpdateAccountRequest {
   firstName: string;
   lastName: string;
   profilePhoto?: string | null;
   phone: string;
+}
+
+export interface IChangeEmailRequest {
+  newEmail: string;
+}
+
+export interface IChangeEmailResponse {
+  message: string;
+  code: string;
+}
+
+export interface IVerifyOtpRequest {
+  code: string;
+}
+
+export interface IVerifyOtpResponse {
+  message: string;
+  user: IUser;
 }

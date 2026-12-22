@@ -12,12 +12,13 @@ import {
 import ErrorMessage from "@/shared/components/error-message";
 import useCreateAccount from "../../lib/api/mutations/useCreateAccount";
 import { Button } from "@/components/ui/button";
-import TimerReset from "../timer-reset";
+
 import {
   VerifyEmailFormValues,
   verifyEmailSchema,
 } from "../../lib/schemas/auth.schema";
 import useVerifyEmail from "../../lib/api/mutations/useVerifyEmail";
+import TimerReset from "@/shared/components/timer-reset";
 
 type VerifyEmailFormProps = {
   email: string;

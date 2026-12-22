@@ -12,11 +12,15 @@ import { useRouter, useSearchParams } from "next/navigation";
 import {
   userAccountFormSchema,
   UserAccountFormValues,
-} from "../lib/schemas/user-account.schema";
-import useAccount from "../lib/api/queries/useAccount";
-import useUpdateAccount from "../lib/api/mutations/useUpdateAccount";
+} from "../../lib/schemas/user-account.schema";
+import useAccount from "../../lib/api/queries/useAccount";
+import useUpdateAccount from "../../lib/api/mutations/useUpdateAccount";
+import { PencilLine } from "lucide-react";
+type UserAccountFormProps = {
+  onChangeEmail: () => void;
+};
 
-function UserAccountForm() {
+function UserAccountForm({ onChangeEmail }: UserAccountFormProps) {
   const router = useRouter();
 
   const { data, isPending, isError, error } = useAccount();
@@ -128,12 +132,22 @@ function UserAccountForm() {
       </Field>
       {/* Email */}
       <Field className="gap-px">
-        <FieldLabel
-          htmlFor="email"
-          className="font-medium font-mono text-[16px] text-gray-800"
-        >
-          Email <span className="text-red-500">*</span>
-        </FieldLabel>
+        <div className="flex">
+          <FieldLabel
+            htmlFor="email"
+            className="font-medium font-mono text-[16px] text-gray-800"
+          >
+            Email <span className="text-red-500">*</span>
+          </FieldLabel>
+          <Button
+            type="button" // prevents the button from submitting the form
+            onClick={onChangeEmail}
+            className="ml-auto bg-white hover:bg-white rounded-none text-blue-600 hover:text-blue-800 font-mono font-medium text-sm"
+          >
+            <PencilLine className="size-4" />
+            Change
+          </Button>
+        </div>
         <Input
           id="email"
           placeholder="Email"

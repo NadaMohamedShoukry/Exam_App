@@ -1,11 +1,11 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { updateAccountAction } from "../../actions/account.action";
-import { UpdateAccountRequest } from "../../types/account";
+import { IUpdateAccountRequest } from "../../types/account";
 
 function useUpdateAccount() {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: async (values: UpdateAccountRequest) => {
+    mutationFn: async (values: IUpdateAccountRequest) => {
       const result = await updateAccountAction(values);
       console.log("After action", result);
       return result;
@@ -15,7 +15,7 @@ function useUpdateAccount() {
       if (!result.success) throw new Error(result.message);
 
       await queryClient.invalidateQueries({
-        queryKey: ["account"],
+        queryKey: ["user-account"],
       });
     },
   });

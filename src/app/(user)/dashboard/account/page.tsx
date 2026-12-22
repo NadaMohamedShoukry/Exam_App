@@ -1,7 +1,7 @@
-import UserAccountForm from "@/features/user-account/components/user-account-form";
+import UserAccountSection from "@/features/user-account/components/user-account-section";
 
 function AccountPage() {
-  return <UserAccountForm />;
+  return <UserAccountSection />;
 }
 
 export default AccountPage;
