@@ -47,3 +47,7 @@ export interface IVerifyOtpResponse {
   message: string;
   user: IUser;
 }
+
+export interface IDeleteAccountResponse {
+  message: string;
+}

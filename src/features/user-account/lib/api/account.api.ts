@@ -8,6 +8,7 @@ import {
   IUpdateAccountRequest,
   IVerifyOtpRequest,
   IVerifyOtpResponse,
+  IDeleteAccountResponse,
 } from "../types/account";
 
 export async function getAccount(accessToken: string) {
@@ -52,6 +53,15 @@ export async function verifyOtp(accessToken: string, code: IVerifyOtpRequest) {
     "/api/users/email/confirm",
     code,
   );
+  console.log(response.data);
+  return response.data;
+}
+
+export async function deleteAccount(accessToken: string) {
+  const api = createAxiosApiClient(accessToken);
+
+  const response =
+    await api.delete<IDeleteAccountResponse>("/api/users/account");
   console.log(response.data);
   return response.data;
 }

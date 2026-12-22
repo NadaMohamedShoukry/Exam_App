@@ -3,6 +3,7 @@
 import { getServerSession } from "next-auth";
 import {
   changeEmailRequest,
+  deleteAccount,
   updateAccount,
   verifyOtp,
 } from "../api/account.api";
@@ -147,6 +148,38 @@ export async function verifyOtpAction(code: IVerifyOtpRequest) {
       success: false,
       message:
         error instanceof Error ? error.message : "Failed to change email.",
+    };
+  }
+}
+
+export async function deleteAccountAction() {
+  try {
+    //  Authenticated or not
+    const session = await getServerSession(authOptions);
+
+    const sessionToken = await getAccessToken();
+
+    if (!session?.user || !sessionToken) {
+      return {
+        success: false,
+        message: "Unauthorized",
+      };
+    }
+
+    // Sending request to api function
+    const response = await deleteAccount(sessionToken);
+    return {
+      success: true,
+      data: response,
+      message: response.message ?? "Account deleted successfully",
+    };
+  } catch (error) {
+    return {
+      success: false,
+      message:
+        error instanceof Error
+          ? error.message
+          : "Failed to delete your account.",
     };
   }
 }

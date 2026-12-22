@@ -46,20 +46,6 @@ function ChangeEmailDialog({ onClose, onNext }: ChangeEmailDialogProps) {
     changeEmailRequestMutation.mutate(email, {
       onSuccess: () => onNext(email.newEmail),
     });
-    //  {
-    //   onSuccess: () => {
-    //     router.push(
-    //       `/create-account/verify-email?email=${encodeURIComponent(data.email)}`,
-    //     );
-    //   },
-    //   onError: (error: unknown) => {
-    //     if (error instanceof Error) {
-    //       console.error(error.message);
-    //     } else {
-    //       console.error("An unexpected error occurred:", error);
-    //     }
-    //   },
-    // }
   };
   return (
     <Dialog open onOpenChange={(open) => !open && onClose()}>

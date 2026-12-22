@@ -18,9 +18,13 @@ import useUpdateAccount from "../../lib/api/mutations/useUpdateAccount";
 import { PencilLine } from "lucide-react";
 type UserAccountFormProps = {
   onChangeEmail: () => void;
+  onDeleteAccount: () => void;
 };
 
-function UserAccountForm({ onChangeEmail }: UserAccountFormProps) {
+function UserAccountForm({
+  onChangeEmail,
+  onDeleteAccount,
+}: UserAccountFormProps) {
   const router = useRouter();
 
   const { data, isPending, isError, error } = useAccount();
@@ -181,6 +185,7 @@ function UserAccountForm({ onChangeEmail }: UserAccountFormProps) {
       <div className="w-full grid grid-cols-2 gap-3.5 pt-4 text-sm font-mono font-medium">
         <Button
           type="button"
+          onClick={onDeleteAccount}
           className="mt-6 h-11.5 rounded-none bg-red-50 hover:bg-red-100 text-red-600  "
         >
           Delete My Account
