@@ -8,7 +8,6 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 
 import { useEffect } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
 import {
   userAccountFormSchema,
   UserAccountFormValues,
@@ -25,8 +24,6 @@ function UserAccountForm({
   onChangeEmail,
   onDeleteAccount,
 }: UserAccountFormProps) {
-  const router = useRouter();
-
   const { data, isPending, isError, error } = useAccount();
   const updateAccountMutation = useUpdateAccount();
 

@@ -19,7 +19,6 @@ import {
   userAccountRequestFormSchema,
   verifyOtpSchema,
 } from "../schemas/user-account.schema";
-import { IVerifyEmailRequest } from "@/features/authentication/lib/types/auth";
 
 export async function updateAccountAction(userData: IUpdateAccountRequest) {
   try {

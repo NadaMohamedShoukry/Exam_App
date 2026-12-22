@@ -1,6 +1,5 @@
 "use client";
 
-import { useState } from "react";
 import {
   Dialog,
   DialogContent,
@@ -15,14 +14,10 @@ import ErrorMessage from "@/shared/components/error-message";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
-  ChangeEmailRequestFormValues,
-  changeEmailRequestSchema,
   VerifyOtpFormValues,
   verifyOtpSchema,
 } from "../../lib/schemas/user-account.schema";
 import useChangeEmailRequest from "../../lib/api/mutations/useChangeEmailRequest";
-import { Field, FieldError, FieldLabel } from "@/components/ui/field";
-import { Input } from "@/components/ui/input";
 import Image from "next/image";
 import {
   InputOTP,
