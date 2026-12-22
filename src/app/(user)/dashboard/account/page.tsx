@@ -1,4 +1,4 @@
-import UserAccountForm from "@/features/user-account/components/forms/user-account-form";
+import UserAccountForm from "@/features/user-account/components/user-account-form";
 
 function AccountPage() {
   return <UserAccountForm />;
