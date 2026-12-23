@@ -9,6 +9,8 @@ import {
   IVerifyOtpRequest,
   IVerifyOtpResponse,
   IDeleteAccountResponse,
+  IChangePasswordRequest,
+  IChangePasswordResponse,
 } from "../types/account";
 
 export async function getAccount(accessToken: string) {
@@ -52,6 +54,20 @@ export async function verifyOtp(accessToken: string, code: IVerifyOtpRequest) {
   const response = await api.post<IVerifyOtpResponse>(
     "/api/users/email/confirm",
     code,
+  );
+  console.log(response.data);
+  return response.data;
+}
+
+export async function changePassword(
+  accessToken: string,
+  passwords: IChangePasswordRequest,
+) {
+  const api = createAxiosApiClient(accessToken);
+
+  const response = await api.post<IChangePasswordResponse>(
+    "/api/users/change-password",
+    passwords,
   );
   console.log(response.data);
   return response.data;

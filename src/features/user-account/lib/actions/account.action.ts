@@ -3,12 +3,14 @@
 import { getServerSession } from "next-auth";
 import {
   changeEmailRequest,
+  changePassword,
   deleteAccount,
   updateAccount,
   verifyOtp,
 } from "../api/account.api";
 import {
   IChangeEmailRequest,
+  IChangePasswordRequest,
   IUpdateAccountRequest,
   IVerifyOtpRequest,
 } from "../types/account";
@@ -16,6 +18,7 @@ import { authOptions } from "@/features/authentication/lib/options/auth.options"
 import { getAccessToken } from "@/features/authorization/lib/get-access-token";
 import {
   changeEmailRequestSchema,
+  changePasswordSchema,
   userAccountRequestFormSchema,
   verifyOtpSchema,
 } from "../schemas/user-account.schema";
@@ -147,6 +150,47 @@ export async function verifyOtpAction(code: IVerifyOtpRequest) {
       success: false,
       message:
         error instanceof Error ? error.message : "Failed to change email.",
+    };
+  }
+}
+
+export async function changePasswordAction(passwords: IChangePasswordRequest) {
+  try {
+    //  Authenticated or not
+    const session = await getServerSession(authOptions);
+
+    const sessionToken = await getAccessToken();
+
+    if (!session?.user || !sessionToken) {
+      return {
+        success: false,
+        message: "Unauthorized",
+      };
+    }
+
+    // Validation
+    const validation = changePasswordSchema.safeParse(passwords);
+    console.log(validation);
+    if (!validation.success) {
+      console.log(validation.error?.issues);
+      return {
+        success: false,
+        message: validation.error.issues[0].message || "Invalid data!",
+      };
+    }
+
+    // Sending request to api function
+    const response = await changePassword(sessionToken, passwords);
+    return {
+      success: true,
+      data: response,
+      message: response.message ?? "Password changed successfully",
+    };
+  } catch (error) {
+    return {
+      success: false,
+      message:
+        error instanceof Error ? error.message : "Failed to change password.",
     };
   }
 }

@@ -89,7 +89,7 @@ function UserAccountForm({
           <Input
             id="firstName"
             placeholder="First name"
-            className="h-11.5 w-113 rounded-none border-gray-200 placeholder:text-gray-400 placeholder:text-sm placeholder:font-normal focus-visible:ring-0 focus-visible:ring-offset-0 focus-visible:border-gray-200 aria-invalid:ring-0 aria-invalid:ring-offset-0"
+            className="h-11.5 w-113 font-mono rounded-none border-gray-200 placeholder:text-gray-400 placeholder:text-sm placeholder:font-normal focus-visible:ring-0 focus-visible:ring-offset-0 focus-visible:border-gray-200 aria-invalid:ring-0 aria-invalid:ring-offset-0"
             aria-invalid={!!errors.firstName}
             {...register("firstName")}
           />
@@ -106,7 +106,7 @@ function UserAccountForm({
           <Input
             id="lastName"
             placeholder="Last name"
-            className="h-11.5 w-113 rounded-none border-gray-200 placeholder:text-gray-400 aria-invalid:ring-0 aria-invalid:ring-offset-0 placeholder:text-sm placeholder:font-normal focus-visible:ring-0 focus-visible:ring-offset-0 focus-visible:border-gray-200"
+            className="h-11.5 w-113 font-mono rounded-none border-gray-200 placeholder:text-gray-400 aria-invalid:ring-0 aria-invalid:ring-offset-0 placeholder:text-sm placeholder:font-normal focus-visible:ring-0 focus-visible:ring-offset-0 focus-visible:border-gray-200"
             aria-invalid={!!errors.lastName}
             {...register("lastName")}
           />
@@ -125,7 +125,7 @@ function UserAccountForm({
           id="username"
           placeholder="Username"
           disabled
-          className="h-11.5 w-113 rounded-none border-gray-200 aria-invalid:ring-0 aria-invalid:ring-offset-0 placeholder:text-gray-400 placeholder:text-sm placeholder:font-normal focus-visible:ring-0 focus-visible:ring-offset-0 focus-visible:border-gray-200"
+          className="h-11.5 w-113 font-mono rounded-none border-gray-200 aria-invalid:ring-0 aria-invalid:ring-offset-0 placeholder:text-gray-400 placeholder:text-sm placeholder:font-normal focus-visible:ring-0 focus-visible:ring-offset-0 focus-visible:border-gray-200"
           aria-invalid={!!errors.username}
           {...register("username")}
         />
@@ -143,7 +143,7 @@ function UserAccountForm({
           <Button
             type="button" // prevents the button from submitting the form
             onClick={onChangeEmail}
-            className="ml-auto bg-white hover:bg-white rounded-none text-blue-600 hover:text-blue-800 font-mono font-medium text-sm"
+            className="ml-auto bg-white  hover:bg-white rounded-none text-blue-600 hover:text-blue-800 font-mono font-medium text-sm"
           >
             <PencilLine className="size-4" />
             Change
@@ -153,7 +153,7 @@ function UserAccountForm({
           id="email"
           placeholder="Email"
           disabled
-          className="h-11.5 w-113 rounded-none border-gray-200 aria-invalid:ring-0 aria-invalid:ring-offset-0 placeholder:text-gray-400 placeholder:text-sm placeholder:font-normal focus-visible:ring-0 focus-visible:ring-offset-0 focus-visible:border-gray-200"
+          className="h-11.5 w-113 font-mono rounded-none border-gray-200 aria-invalid:ring-0 aria-invalid:ring-offset-0 placeholder:text-gray-400 placeholder:text-sm placeholder:font-normal focus-visible:ring-0 focus-visible:ring-offset-0 focus-visible:border-gray-200"
           aria-invalid={!!errors.email}
           {...register("email")}
         />
@@ -171,7 +171,7 @@ function UserAccountForm({
           id="phone"
           type="tel"
           placeholder="Phone number"
-          className="h-11.5 w-113 rounded-none border-gray-200 aria-invalid:ring-0 aria-invalid:ring-offset-0 placeholder:text-gray-400 placeholder:text-sm placeholder:font-normal focus-visible:ring-0 focus-visible:ring-offset-0 focus-visible:border-gray-200"
+          className="h-11.5 w-113 font-mono rounded-none border-gray-200 aria-invalid:ring-0 aria-invalid:ring-offset-0 placeholder:text-gray-400 placeholder:text-sm placeholder:font-normal focus-visible:ring-0 focus-visible:ring-offset-0 focus-visible:border-gray-200"
           aria-invalid={!!errors.phone}
           {...register("phone")}
         />

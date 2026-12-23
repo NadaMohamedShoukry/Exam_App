@@ -13,7 +13,7 @@ import { Field, FieldLabel, FieldError } from "@/components/ui/field";
 import ErrorMessage from "@/shared/components/error-message";
 import { loginSchema, LoginFormValues } from "../../lib/schemas/auth.schema";
 import Link from "next/link";
-import PasswordInput from "../password-input";
+import PasswordInput from "../../../../shared/components/password-input";
 import { getDashboardRoute } from "@/features/authorization/lib/get-dashboard-route";
 
 function LoginForm() {

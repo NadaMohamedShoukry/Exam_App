@@ -48,6 +48,14 @@ export interface IVerifyOtpResponse {
   user: IUser;
 }
 
+export interface IChangePasswordRequest {
+  currentPassword: string;
+  newPassword: string;
+  confirmPassword: string;
+}
+export interface IChangePasswordResponse {
+  message: string;
+}
 export interface IDeleteAccountResponse {
   message: string;
 }

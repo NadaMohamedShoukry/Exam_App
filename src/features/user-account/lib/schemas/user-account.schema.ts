@@ -35,3 +35,25 @@ export const verifyOtpSchema = z.object({
 });
 
 export type VerifyOtpFormValues = z.infer<typeof verifyOtpSchema>;
+
+// Validates the password form.
+export const changePasswordSchema = z
+  .object({
+    currentPassword: z.string(),
+    newPassword: z
+      .string()
+      .min(8, "Password must be at least 8 characters.")
+      .regex(/[A-Z]/, "Password must contain at least one uppercase letter.")
+      .regex(/[a-z]/, "Password must contain at least one lowercase letter.")
+      .regex(
+        /[^A-Za-z0-9\s]/,
+        "Password must contain at least one special character.",
+      ),
+    confirmPassword: z.string().min(1, "Please confirm your password."),
+  })
+  .refine((data) => data.newPassword === data.confirmPassword, {
+    message: "Passwords do not match.",
+    path: ["confirmPassword"],
+  });
+
+export type ChangePasswordFormValues = z.infer<typeof changePasswordSchema>;

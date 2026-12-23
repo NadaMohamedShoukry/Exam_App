@@ -2,7 +2,7 @@
 import { Button } from "@/components/ui/button";
 import { Field, FieldLabel, FieldError } from "@/components/ui/field";
 import ErrorMessage from "@/shared/components/error-message";
-import PasswordInput from "../password-input";
+import PasswordInput from "../../../../shared/components/password-input";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import {

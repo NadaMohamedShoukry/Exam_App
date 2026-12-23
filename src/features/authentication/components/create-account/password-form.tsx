@@ -18,7 +18,7 @@ import {
 import useRegister from "../../lib/api/mutations/useRegister";
 import { REGISTRATION_INFO_KEY } from "../../lib/constants/auth.constant";
 import { signIn } from "next-auth/react";
-import PasswordInput from "../password-input";
+import PasswordInput from "../../../../shared/components/password-input";
 import { getDashboardRoute } from "@/features/authorization/lib/get-dashboard-route";
 function PasswordForm() {
   const router = useRouter();
