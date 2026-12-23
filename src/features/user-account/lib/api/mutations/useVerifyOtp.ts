@@ -1,6 +1,7 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { IVerifyOtpRequest } from "../../types/account";
 import { verifyOtpAction } from "../../actions/account.action";
+import toast from "react-hot-toast";
 
 function useVerifyOtp() {
   const queryClient = useQueryClient();
@@ -12,11 +13,11 @@ function useVerifyOtp() {
       return result;
     },
     onSuccess: async (result) => {
-      if (!result.success) throw new Error(result.message);
-
       await queryClient.invalidateQueries({
         queryKey: ["user-account"],
       });
+      if (!result.success) toast.error(result.message);
+      else toast.success(result.message);
     },
   });
 }

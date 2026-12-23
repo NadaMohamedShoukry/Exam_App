@@ -1,6 +1,7 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { updateAccountAction } from "../../actions/account.action";
 import { IUpdateAccountRequest } from "../../types/account";
+import toast from "react-hot-toast";
 
 function useUpdateAccount() {
   const queryClient = useQueryClient();
@@ -12,7 +13,8 @@ function useUpdateAccount() {
     },
 
     onSuccess: async (result) => {
-      if (!result.success) throw new Error(result.message);
+      if (!result.success) toast.error(result.message);
+      else toast.success(result.message);
 
       await queryClient.invalidateQueries({
         queryKey: ["user-account"],

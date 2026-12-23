@@ -11,9 +11,6 @@ import { Field, FieldLabel, FieldError } from "@/components/ui/field";
 
 import ErrorMessage from "@/shared/components/error-message";
 
-import { signIn } from "next-auth/react";
-
-import { getDashboardRoute } from "@/features/authorization/lib/get-dashboard-route";
 import PasswordInput from "@/shared/components/password-input";
 import {
   ChangePasswordFormValues,
@@ -21,9 +18,7 @@ import {
 } from "../../lib/schemas/user-account.schema";
 import useChangePassword from "../../lib/api/mutations/useChangePassword";
 function UserChangePasswordForm() {
-  const router = useRouter();
   const changePasswordMutation = useChangePassword();
-  const [signInError, setSignInError] = useState<string | null>(null);
 
   const {
     register,
@@ -45,37 +40,6 @@ function UserChangePasswordForm() {
         reset();
       },
     });
-    // registerMutation.mutate(registrationData, {
-    //   onSuccess: async () => {
-    //     // Remove registeration info
-    //     sessionStorage.removeItem(REGISTRATION_INFO_KEY);
-    //     // Try automatic login after registeration
-    //     try {
-    //       const result = await signIn("credentials", {
-    //         username: registrationData.username,
-    //         password: registrationData.password,
-    //         redirect: false,
-    //       });
-    //       if (!result?.ok) {
-    //         setSignInError(
-    //           "Your account was created, but automatic login failed. Please log in.",
-    //         );
-    //         return;
-    //       }
-    //       const response = await fetch("/api/auth/session");
-    //       const session = await response.json();
-
-    //       if (session?.user?.role) {
-    //         router.replace(getDashboardRoute(session.user.role));
-    //         router.refresh();
-    //       }
-    //     } catch {
-    //       setSignInError(
-    //         "Your account was created, but automatic login failed. Please log in.",
-    //       );
-    //     }
-    //   },
-    // });
   };
 
   return (
@@ -142,7 +106,6 @@ function UserChangePasswordForm() {
       {changePasswordMutation.isError && (
         <ErrorMessage message={changePasswordMutation.error.message} />
       )}
-      {signInError && <ErrorMessage message={signInError} />}
 
       <Button
         type="submit"
