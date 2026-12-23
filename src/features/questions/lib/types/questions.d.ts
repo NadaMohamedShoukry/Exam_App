@@ -18,3 +18,9 @@ export interface IGetExamQuestionsResponse {
   code: number;
   payload: { questions: IQuestion[] };
 }
+
+export interface IGetQuestionByIdResponse {
+  status: boolean;
+  code: number;
+  payload: { question: IQuestion };
+}

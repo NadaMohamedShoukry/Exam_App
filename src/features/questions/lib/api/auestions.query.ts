@@ -16,3 +16,21 @@ export async function fetchQuestionsByExamId(
   console.log(result);
   return result;
 }
+
+export async function fetchQuestionId(
+  examId: string,
+  questionId: string,
+): Promise<IGetExamQuestionsResponse> {
+  console.log("before");
+  const response = await fetch(
+    `/api/diploma-exams/${encodeURIComponent(examId)}/questions/${encodeURIComponent(questionId)}`,
+  );
+  console.log("after");
+  const result = await response.json();
+
+  if (!response.ok) {
+    throw new Error(result.message ?? "Failed to fetch exam question");
+  }
+  console.log(result);
+  return result;
+}
