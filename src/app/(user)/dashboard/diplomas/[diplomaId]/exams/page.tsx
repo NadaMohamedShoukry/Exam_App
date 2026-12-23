@@ -1,4 +1,4 @@
-import UserDiplomaExamsPage from "@/features/exams/components/user-diploma-exams-page";
+import UserDiplomaExamsLayout from "@/features/exams/layout/user-diploma-exams-layout";
 
 interface ExamsPageProps {
   params: Promise<{ diplomaId: string }>;
@@ -7,7 +7,7 @@ interface ExamsPageProps {
 async function Examspage({ params }: ExamsPageProps) {
   const { diplomaId } = await params;
 
-  return <UserDiplomaExamsPage diplomaId={diplomaId} />;
+  return <UserDiplomaExamsLayout diplomaId={diplomaId} />;
 }
 
 export default Examspage;

@@ -2,13 +2,13 @@
 
 import useDiplomaById from "@/features/diplomas/lib/api/queries/useDiplomaById";
 import UserDashboardPageHeading from "@/features/user-dashboard/components/user-dashboard-page-heading";
-import UserDiplomaExamsList from "./user-diploma-exams-list";
+import UserDiplomaExamsList from "../components/user-diploma-exams-list";
 
 interface UserDiplomaExamsPageProps {
   diplomaId: string;
 }
 
-function UserDiplomaExamsPage({ diplomaId }: UserDiplomaExamsPageProps) {
+function UserDiplomaExamsLayout({ diplomaId }: UserDiplomaExamsPageProps) {
   console.log("in page", diplomaId);
   const { data, isPending, isError } = useDiplomaById(diplomaId);
   console.log("I am data", data?.payload);
@@ -32,4 +32,4 @@ function UserDiplomaExamsPage({ diplomaId }: UserDiplomaExamsPageProps) {
   );
 }
 
-export default UserDiplomaExamsPage;
+export default UserDiplomaExamsLayout;

@@ -1,8 +1,12 @@
-import { GetExamsParams, GetExamsResponse } from "../types/exams";
+import {
+  IGetExamByIdResponse,
+  IGetExamsParams,
+  IGetExamsResponse,
+} from "../types/exams";
 
 export async function fetchDiplomaExams(
-  params: GetExamsParams,
-): Promise<GetExamsResponse> {
+  params: IGetExamsParams,
+): Promise<IGetExamsResponse> {
   const searchParams = new URLSearchParams();
 
   Object.entries(params).forEach(([key, value]) => {
@@ -20,5 +24,22 @@ export async function fetchDiplomaExams(
     throw new Error(result.message ?? "Failed to fetch exams");
   }
 
+  return result;
+}
+
+export async function fetchExamById(
+  examId: string,
+): Promise<IGetExamByIdResponse> {
+  console.log("before");
+  const response = await fetch(
+    `/api/diploma-exams/${encodeURIComponent(examId)}`,
+  );
+  console.log("after");
+  const result = await response.json();
+
+  if (!response.ok) {
+    throw new Error(result.message ?? "Failed to fetch exam");
+  }
+  console.log(result);
   return result;
 }

@@ -4,12 +4,12 @@ import { useState } from "react";
 import Image from "next/image";
 import { ArrowRight, CircleHelp, Timer } from "lucide-react";
 
-import { Exam } from "../lib/types/exams";
+import { IExam } from "../lib/types/exams";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 
 interface ExamCardProps {
-  exam: Exam;
+  exam: IExam;
 }
 
 function UserExamCard({ exam }: ExamCardProps) {
@@ -70,6 +70,7 @@ function UserExamCard({ exam }: ExamCardProps) {
       {/* Start Exam Overlay */}
       <div className="absolute right-2.5 bottom-2.5 flex items-center justify-center opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-within:opacity-100">
         <Button
+          nativeButton={false}
           className="bg-blue-600 rounded-none font-mono font-normal py-1.5 px-4 w-25.5 text-sm hover:bg-blue-400"
           render={
             <Link
