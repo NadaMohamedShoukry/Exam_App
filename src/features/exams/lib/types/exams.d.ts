@@ -61,6 +61,6 @@ export interface IGetExamByIdResponse {
   status: boolean;
   code: number;
   payload: {
-    exam: ExamDetails;
+    exam: IExamDetails;
   };
 }
