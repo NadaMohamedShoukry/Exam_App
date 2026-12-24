@@ -60,14 +60,14 @@ function DashboardBreadcrumbs() {
           // the current page is plain text, with no separator after it
           if (isLast) {
             return (
-              <BreadcrumbItem key={link.label}>
+              <BreadcrumbItem key={index}>
                 <BreadcrumbPage>{link.label}</BreadcrumbPage>
               </BreadcrumbItem>
             );
           }
 
           return (
-            <Fragment key={link.label}>
+            <Fragment key={index}>
               <BreadcrumbItem>
                 <BreadcrumbLink render={<Link href={link.href} />}>
                   {link.label}
