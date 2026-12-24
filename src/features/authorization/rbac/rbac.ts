@@ -55,6 +55,9 @@ const ROLE_PERMISSIONS = {
     "questions:view-one",
     "answers:submit",
     "answers:view-own-results",
+    "submitions:view-all",
+    "submitions:submit",
+    "submitions:view-own-submition",
   ],
 
   ADMIN: [

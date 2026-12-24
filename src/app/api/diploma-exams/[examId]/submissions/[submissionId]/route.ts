@@ -1,11 +1,12 @@
 import { hasPermission } from "@/features/authorization/rbac/rbac";
-import { getExamById } from "@/features/exams/lib/api/exams.api";
+import { getSubmissionById } from "@/features/submission/lib/api/submission.api";
+
 import axios from "axios";
 import { getToken } from "next-auth/jwt";
 import { NextRequest, NextResponse } from "next/server";
 
 interface RouteContext {
-  params: Promise<{ id: string }>;
+  params: Promise<{ submissionId: string }>;
 }
 
 export async function GET(request: NextRequest, { params }: RouteContext) {
@@ -19,25 +20,25 @@ export async function GET(request: NextRequest, { params }: RouteContext) {
       return NextResponse.json({ message: "Unauthorized" }, { status: 401 });
     }
 
-    if (!hasPermission(token.role, "exams:view-one")) {
+    if (!hasPermission(token.role, "submitions:view-own-submition")) {
       return NextResponse.json({ message: "Forbidden" }, { status: 403 });
     }
 
-    const { id } = await params;
-    if (!id) {
+    const { submissionId } = await params;
+    if (!submissionId) {
       return NextResponse.json(
-        { message: "Exam ID is required" },
+        { message: "Submission ID is required" },
         { status: 400 },
       );
     }
 
-    const result = await getExamById(token.token, id);
+    const result = await getSubmissionById(token.token, submissionId);
 
     return NextResponse.json(result);
   } catch (error) {
     if (axios.isAxiosError(error)) {
       return NextResponse.json(
-        error.response?.data ?? { message: "Failed to fetch exam" },
+        error.response?.data ?? { message: "Failed to fetch exam result" },
         { status: error.response?.status ?? 500 },
       );
     }

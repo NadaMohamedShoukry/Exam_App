@@ -6,7 +6,7 @@ import { getToken } from "next-auth/jwt";
 import { NextRequest, NextResponse } from "next/server";
 
 interface RouteContext {
-  params: Promise<{ id: string }>;
+  params: Promise<{ questionId: string }>;
 }
 
 export async function GET(request: NextRequest, { params }: RouteContext) {
@@ -24,15 +24,15 @@ export async function GET(request: NextRequest, { params }: RouteContext) {
       return NextResponse.json({ message: "Forbidden" }, { status: 403 });
     }
 
-    const { id } = await params;
-    if (!id) {
+    const { questionId } = await params;
+    if (!questionId) {
       return NextResponse.json(
-        { message: "Exam ID is required" },
+        { message: "Question ID is required" },
         { status: 400 },
       );
     }
 
-    const result = await getQuestionsById(token.token, id);
+    const result = await getQuestionsById(token.token, questionId);
 
     return NextResponse.json(result);
   } catch (error) {

@@ -16,6 +16,9 @@ function useCountDown(key: string, minutes: number) {
     return () => clearInterval(id);
   }, []);
 
-  return Math.max(0, Math.round((endAt - now) / 1000));
+  return {
+    seconds: Math.max(0, Math.round((endAt - now) / 1000)),
+    startedAt: new Date(endAt - minutes * 60_000).toISOString(),
+  };
 }
 export default useCountDown;

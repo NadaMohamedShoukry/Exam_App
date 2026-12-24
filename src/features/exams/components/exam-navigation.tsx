@@ -2,13 +2,20 @@
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
-type Props = {
+type ExamNavigationProps = {
   isFirst: boolean;
   isLast: boolean;
+  isPending: boolean;
   onPrevious: () => void;
   onNext: () => void;
 };
-function ExamNavigation({ isFirst, isLast, onPrevious, onNext }: Props) {
+function ExamNavigation({
+  isFirst,
+  isLast,
+  isPending,
+  onPrevious,
+  onNext,
+}: ExamNavigationProps) {
   return (
     <div className="grid grid-cols-2 gap-4 pt-4 ">
       <Button
@@ -20,6 +27,7 @@ function ExamNavigation({ isFirst, isLast, onPrevious, onNext }: Props) {
       </Button>
       <Button
         onClick={onNext}
+        disabled={isPending}
         className="h-11.5 font-mono text-sm rounded-none bg-blue-600 hover:bg-blue-500 text-white"
       >
         {isLast ? "Submit" : "Next"} <ChevronRight />

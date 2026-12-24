@@ -11,6 +11,8 @@ import useQuestionsByExamId from "@/features/questions/lib/api/queries/useQuesti
 import { IQuestion } from "@/features/questions/lib/types/questions";
 import { IExamDetails } from "../lib/types/exams";
 import UserDashboardPageHeading from "@/features/user-dashboard/components/user-dashboard-page-heading";
+import useSubmitExam from "@/features/submission/lib/api/mutations/useSubmitExam";
+import { useRouter } from "next/navigation";
 
 function Exam({
   exam,
@@ -19,21 +21,48 @@ function Exam({
   exam: IExamDetails;
   questions: IQuestion[];
 }) {
+  const router = useRouter();
   const [index, setIndex] = useState(0);
   const [answers, setAnswers] = useState<Record<string, string>>({});
 
   const hasSubmitted = useRef(false);
 
-  const seconds = useCountDown(`exam-${exam.id}`, exam.duration ?? 0);
+  const { seconds, startedAt } = useCountDown(
+    `exam-${exam.id}`,
+    exam.duration ?? 0,
+  );
 
+  const submitExamMutation = useSubmitExam();
   const question = questions[index];
   const isLast = index === questions.length - 1;
 
   const submit = useCallback(() => {
     if (hasSubmitted.current) return;
     hasSubmitted.current = true;
-    console.log(answers); // replace with your submit mutation
-  }, [answers]);
+
+    submitExamMutation.mutate(
+      {
+        examId: exam.id,
+        answers: Object.entries(answers).map(([questionId, answerId]) => ({
+          questionId,
+          answerId,
+        })),
+        startedAt,
+      },
+      {
+        onSuccess: (result) => {
+          sessionStorage.removeItem(`exam-${exam.id}`);
+          // replace, so Back doesn't return to the finished exam
+          router.replace(
+            `/dashboard/diplomas/${exam.diplomaId}/exams/${exam.id}/submission/${result?.submission.id}`,
+          );
+        },
+        onError: () => {
+          hasSubmitted.current = false;
+        },
+      },
+    );
+  }, [submitExamMutation, exam.id, answers, startedAt, router]);
 
   useEffect(() => {
     if (seconds === 0) submit();
@@ -56,6 +85,7 @@ function Exam({
       <ExamNavigation
         isFirst={index === 0}
         isLast={isLast}
+        isPending={submitExamMutation.isPending || submitExamMutation.isSuccess}
         onPrevious={() => setIndex((i) => i - 1)}
         onNext={() => (isLast ? submit() : setIndex((i) => i + 1))}
       />
@@ -81,6 +111,7 @@ function ExamLayout({ examId }: { examId: string }) {
         title={`${exam?.title}`}
         showBackButton={true}
       />
+      {/* {result && <ExamResult result={result} />} */}
       <Exam exam={exam} questions={questions} />;
     </>
   );
