@@ -26,7 +26,11 @@ function ExamHeader({
       {/* flex-1: lets the title and bar take all the remaining width. */}
       <div className="flex-1 space-y-1.5">
         <div className="flex justify-between font-mono font-normal">
-          <span className="text-gray-800 text-[16px]">{title}</span>
+          <span
+            className={`${hasTimer ? "text-gray-800 text-[16px]" : "text-gray-500 text-sm"}`}
+          >
+            {title}
+          </span>
           <span className="text-sm text-gray-500">
             Question <b className="text-blue-600">{current}</b> of {total}
           </span>
