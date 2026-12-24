@@ -41,7 +41,7 @@ function SubmissionResults({
         Results:
       </h2>
 
-      <div className="grid grid-cols-[275px_1fr] gap-4">
+      <div className="grid grid-cols-1 lg:grid-cols-[275px_1fr] gap-4">
         <ResultsChart
           correct={submission.correctAnswers}
           wrong={submission.wrongAnswers}
