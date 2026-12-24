@@ -30,7 +30,7 @@ function SubmissionResults({
   const examsUrl = `/dashboard/diplomas/${diplomaId}/exams`;
 
   return (
-    <div className="p-6 space-y-4 font-mono bg-white">
+    <div className="p-6 mt-6 space-y-4 font-mono bg-white">
       <ExamHeader
         title={submission.examTitle}
         current={submission.totalQuestions}

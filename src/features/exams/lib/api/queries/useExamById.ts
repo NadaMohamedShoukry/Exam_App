@@ -8,7 +8,7 @@ function useExamById(examId: string) {
   return useQuery({
     queryKey: ["exam", examId],
     queryFn: () => fetchExamById(examId),
-    // enabled: Boolean(diplomaId),
+    enabled: Boolean(examId),
   });
 }
 

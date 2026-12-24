@@ -1,8 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-
+import { useParams, usePathname } from "next/navigation";
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -11,64 +10,71 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb";
-
-import DiplomaBreadcrumb from "./diploma-breadcrumb";
-
-const routeLabels: Record<string, string> = {
-  dashboard: "Dashboard",
-  diplomas: "Diplomas",
-  exams: "Exams",
-  profile: "Profile",
-  questions: "Questions",
-  answers: "Answers",
-};
+import useDiplomaById from "@/features/diplomas/lib/api/queries/useDiplomaById";
+import useExamById from "@/features/exams/lib/api/queries/useExamById";
+import { Fragment } from "react";
 
 function DashboardBreadcrumbs() {
-  // Get the url
-  const pathname = usePathname();
-  // Split it into segment
-  const segments = pathname.split("/").filter(Boolean);
+  // 1. Read the URL
+  const pathname = usePathname(); // e.g. "/dashboard/account"
+  const params = useParams<{ diplomaId?: string; examId?: string }>();
+  const diplomaId = params.diplomaId;
+  const examId = params.examId;
 
-  // Check if it is a diploma url
-  const isDiplomaExamsRoute =
-    ["dashboard", "admin"].includes(segments[0]) &&
-    segments[1] === "diplomas" &&
-    segments.length === 4 &&
-    segments[3] === "exams";
+  // 2. Get the names (the hooks do nothing if there is no id)
+  const diploma = useDiplomaById(diplomaId ?? "");
+  const exam = useExamById(examId ?? "");
 
-  // Get the diploma name
-  if (isDiplomaExamsRoute) {
-    const basePath = `/${segments[0]}`;
+  const diplomaName = diploma.data?.payload?.diploma?.title ?? "Loading...";
+  const examName = exam.data?.payload?.exam?.title ?? "Loading...";
 
-    return <DiplomaBreadcrumb diplomaId={segments[2]} basePath={basePath} />;
+  // 3. Build the list, starting with Dashboard
+  const links = [{ label: "Dashboard", href: "/dashboard" }];
+
+  if (pathname.startsWith("/dashboard/diplomas")) {
+    links.push({ label: "Diplomas", href: "/dashboard/diplomas" });
+
+    if (diplomaId) {
+      const examsUrl = `/dashboard/diplomas/${diplomaId}/exams`;
+      links.push({ label: diplomaName, href: examsUrl });
+
+      if (examId) {
+        links.push({ label: examName, href: `${examsUrl}/${examId}` });
+      } else {
+        links.push({ label: "Exams", href: examsUrl });
+      }
+    }
   }
 
-  // Convert url segments into breadcrumbs items
-  const items = segments.map((segment, index) => ({
-    label: routeLabels[segment] ?? segment,
-    href: `/${segments.slice(0, index + 1).join("/")}`,
-  }));
+  if (pathname.startsWith("/dashboard/account")) {
+    links.push({ label: "Account", href: "/dashboard/account" });
+  }
 
+  // 4. Display the list
   return (
     <Breadcrumb>
       <BreadcrumbList>
-        {items.map((item, index) => {
-          const isLast = index === items.length - 1;
+        {links.map((link, index) => {
+          const isLast = index === links.length - 1;
+
+          // the current page is plain text, with no separator after it
+          if (isLast) {
+            return (
+              <BreadcrumbItem key={link.label}>
+                <BreadcrumbPage>{link.label}</BreadcrumbPage>
+              </BreadcrumbItem>
+            );
+          }
 
           return (
-            <div key={item.href} className="contents">
+            <Fragment key={link.label}>
               <BreadcrumbItem>
-                {isLast ? (
-                  <BreadcrumbPage>{item.label}</BreadcrumbPage>
-                ) : (
-                  <BreadcrumbLink render={<Link href={item.href} />}>
-                    {item.label}
-                  </BreadcrumbLink>
-                )}
+                <BreadcrumbLink render={<Link href={link.href} />}>
+                  {link.label}
+                </BreadcrumbLink>
               </BreadcrumbItem>
-
-              {!isLast && <BreadcrumbSeparator />}
-            </div>
+              <BreadcrumbSeparator />
+            </Fragment>
           );
         })}
       </BreadcrumbList>

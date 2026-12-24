@@ -1,4 +1,4 @@
-import SubmissionResults from "@/features/submission/components/submission-results";
+import SubmissionLayout from "@/features/submission/layout/submission-layout";
 
 type SubmissionPageProps = {
   params: Promise<{ submissionId: string; diplomaId: string; examId: string }>;
@@ -6,9 +6,9 @@ type SubmissionPageProps = {
 async function SubmissionPage({ params }: SubmissionPageProps) {
   const { diplomaId, examId, submissionId } = await params;
   return (
-    <SubmissionResults
-      diplomaId={diplomaId}
+    <SubmissionLayout
       examId={examId}
+      diplomaId={diplomaId}
       submissionId={submissionId}
     />
   );

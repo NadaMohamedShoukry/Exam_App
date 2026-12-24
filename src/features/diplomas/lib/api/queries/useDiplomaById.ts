@@ -7,7 +7,7 @@ function useDiplomaById(diplomaId: string) {
   return useQuery({
     queryKey: ["diplomas", "detail", diplomaId],
     queryFn: () => fetchDiplomaById(diplomaId),
-    // enabled: Boolean(diplomaId),
+    enabled: Boolean(diplomaId),
   });
 }
 
