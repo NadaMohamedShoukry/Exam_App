@@ -11,18 +11,18 @@ function DashboardSidebarContent() {
   const fullName = [user?.firstName, user?.lastName].filter(Boolean).join(" ");
   return (
     <>
-      <Link href="/dashboard" className="flex h-19.25 items-center px-6">
+      <Link href="/dashboard" className="flex h-19.25 items-center px-10 mt-10">
         <Image
-          src="/elevate_logo.jpg"
+          src="/elevate_logo.png"
           alt="Elevate"
           width={120}
           height={35}
-          className="h-auto w-28 object-contain"
+          className="h-auto w-48  object-contain"
           priority
         />
       </Link>
 
-      <div className=" px-4 py-6">
+      <div className=" px-10 py-10">
         <DashboardNav />
       </div>
 
