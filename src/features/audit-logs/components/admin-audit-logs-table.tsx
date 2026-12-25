@@ -19,6 +19,8 @@ import { Button } from "@/components/ui/button";
 import { Can, usePermission } from "@/features/authorization/rbac/rbac-react";
 import TableRowActions from "@/features/admin-dashboard/components/table-row-actions";
 import useDeleteAuditLogById from "../lib/api/mutations/useDeleteAuditLogById";
+import DeleteDialog from "@/shared/components/delete-dialog";
+import useDeleteAuditLogs from "../lib/api/mutations/useDeleteAuditLogs";
 
 const actionColors = {
   CREATE: "text-emerald-600",
@@ -71,11 +73,14 @@ function AdminAuditLogsTable() {
   const { data, isPending, isError, error } = useAuditLogs(params);
   const deleteOneAuditLogMutation = useDeleteAuditLogById();
   const canDelete = usePermission("auditLogs:delete-one");
+
+  const deleteAuditLogsMutation = useDeleteAuditLogs();
   // what the user is choosing, before clicking Apply
   const [search, setSearch] = useState(get("search"));
   const [category, setCategory] = useState(get("category"));
   const [action, setAction] = useState(get("action"));
   const [user, setUser] = useState(get("user"));
+  const [isOpen, setIsOpen] = useState(false);
 
   if (isPending) return <p className="p-6">Loading...</p>;
   if (isError) return <p className="p-6">{error.message}</p>;
@@ -177,13 +182,22 @@ function AdminAuditLogsTable() {
         {/* Super admin only */}
         <Can permission="auditLogs:delete">
           <Button
-            onClick={() => {}}
+            onClick={() => setIsOpen(true)}
             className="ml-auto rounded-none h-10 bg-red-500 hover:bg-red-600 px-4 py-2 text-white"
           >
             <Shredder />
             Clear all logs
           </Button>
         </Can>
+        <DeleteDialog
+          open={isOpen}
+          onClose={() => setIsOpen(false)}
+          title="Are you sure you want to clear all logs?"
+          description="This action is permanent and cannot be undone."
+          onConfirm={() => deleteAuditLogsMutation.mutate()}
+          pending={deleteAuditLogsMutation.isPending}
+          success={deleteAuditLogsMutation.isSuccess}
+        />
       </PageHeader>
 
       <div className="space-y-6 p-6">

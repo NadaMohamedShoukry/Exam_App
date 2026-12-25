@@ -1,3 +1,4 @@
+"use server";
 import { authOptions } from "@/features/authentication/lib/options/auth.options";
 import { getAccessToken } from "@/features/authorization/lib/get-access-token";
 import { hasPermission } from "@/features/authorization/rbac/rbac";

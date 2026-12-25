@@ -7,9 +7,9 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import useDeleteAccount from "../../features/user-account/lib/api/mutations/useDeleteAccount";
 import { TriangleAlert } from "lucide-react";
 type DeleteAccountDialogProps = {
+  open: boolean;
   onClose: () => void;
   title: string;
   description: string;
@@ -18,6 +18,7 @@ type DeleteAccountDialogProps = {
   success: boolean;
 };
 function DeleteDialog({
+  open,
   onClose,
   title,
   description,
@@ -26,7 +27,7 @@ function DeleteDialog({
   success,
 }: DeleteAccountDialogProps) {
   return (
-    <Dialog open onOpenChange={(open) => !open && onClose()}>
+    <Dialog open={open} onOpenChange={(open) => !open && onClose()}>
       <DialogContent className="sm:max-w-sm lg:max-w-144.75 sm:h-sm lg:h-103 rounded-none ">
         <div className="p-9">
           <DialogHeader>

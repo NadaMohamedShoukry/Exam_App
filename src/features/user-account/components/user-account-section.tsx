@@ -39,6 +39,7 @@ function UserAccountSection() {
 
       {isDeleteOpen && (
         <DeleteDialog
+          open={isDeleteOpen}
           onClose={() => setIsDeleteOpen(false)}
           title="Are you sure you want to delete your account?"
           description="This action is permanent and cannot be undone."
