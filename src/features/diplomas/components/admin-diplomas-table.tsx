@@ -12,6 +12,9 @@ import TableSortHeader from "@/features/admin-dashboard/components/table-sort-he
 import TableRowActions from "@/features/admin-dashboard/components/table-row-actions";
 import Image from "next/image";
 import useDeleteDiploma from "../lib/api/mutations/useDeleteDiploma";
+import { Search } from "lucide-react";
+import FilterSelect from "@/features/admin-dashboard/components/filter-select";
+import { diplomaSortOptions } from "../lib/constants/sort-options.constant";
 
 function AdminDiplomasTable() {
   const { get, page, setParams } = useListParams();
@@ -29,7 +32,6 @@ function AdminDiplomasTable() {
   // what the user is typing, before clicking Apply
   const [search, setSearch] = useState(get("search"));
   const [immutable, setImmutable] = useState(get("immutable"));
-  const [deleteId, setDeleteId] = useState<string | null>(null);
 
   if (isPending) return <p>Loading...</p>;
   if (isError) return <p>Could not load diplomas.</p>;
@@ -67,7 +69,7 @@ function AdminDiplomasTable() {
       ),
     },
     {
-      header: <TableSortHeader />,
+      header: <TableSortHeader options={diplomaSortOptions} />,
       className: "w-[86px]",
       cell: (d) => (
         <TableRowActions
@@ -99,21 +101,25 @@ function AdminDiplomasTable() {
             setParams({ search: "", immutable: "", page: "1" });
           }}
         >
-          <input
-            className="h-11 w-full border px-2"
-            placeholder="Search by title"
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-          />
-          <select
-            className="h-11 w-80 border px-2"
+          <div className="relative">
+            <input
+              className="h-[46px] w-full border border-gray-200 px-2.5 text-sm outline-none focus:border-blue-600"
+              placeholder="Search by title"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+            />
+            <Search className="absolute top-[15px] right-2.5 size-4 text-gray-300" />
+          </div>
+
+          <FilterSelect
+            placeholder="Immutability"
             value={immutable}
-            onChange={(e) => setImmutable(e.target.value)}
-          >
-            <option value="">Immutability</option>
-            <option value="true">Immutable</option>
-            <option value="false">Mutable</option>
-          </select>
+            onChange={setImmutable}
+            options={[
+              { label: "Immutable", value: "true" },
+              { label: "Mutable", value: "false" },
+            ]}
+          />
         </FilterPanel>
         <DataTable
           columns={diplomaColumns}

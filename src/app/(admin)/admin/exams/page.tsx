@@ -1,5 +1,7 @@
+import AdminExamsTable from "@/features/exams/components/admin-exams-table";
+
 function AdminExamsPage() {
-  return <div>hi exams</div>;
+  return <AdminExamsTable />;
 }
 
 export default AdminExamsPage;

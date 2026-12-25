@@ -20,30 +20,21 @@ export async function GET(request: NextRequest) {
 
     const searchParams = request.nextUrl.searchParams;
 
-    const diplomaId = searchParams.get("diplomaId") ?? "";
-
     const params = {
-      diplomaId,
+      diplomaId: searchParams.get("diplomaId") ?? undefined,
       page: searchParams.has("page")
         ? Number(searchParams.get("page"))
         : undefined,
       limit: searchParams.has("limit")
         ? Number(searchParams.get("limit"))
         : undefined,
-      sortBy: searchParams.get("sortBy") ?? undefined,
-      sortOrder: searchParams.get("sortOrder") ?? undefined,
+      sortBy: searchParams.get("sortBy")?.trim() ?? undefined,
+      sortOrder: searchParams.get("sortOrder")?.trim() ?? undefined,
       immutable: searchParams.has("immutable")
         ? searchParams.get("immutable") === "true"
         : undefined,
       search: searchParams.get("search") ?? undefined,
     };
-
-    if (!diplomaId) {
-      return NextResponse.json(
-        { message: "Diploma ID is required" },
-        { status: 400 },
-      );
-    }
 
     const result = await getDiplomaExams(token.token, params);
     console.log("result exams", result);

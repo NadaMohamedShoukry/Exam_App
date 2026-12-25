@@ -1,5 +1,5 @@
 export interface IGetExamsParams {
-  diplomaId: string;
+  diplomaId?: string;
   page?: number;
   limit?: number;
   sortBy?: string;

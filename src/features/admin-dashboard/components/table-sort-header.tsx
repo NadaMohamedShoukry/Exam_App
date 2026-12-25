@@ -1,23 +1,30 @@
 "use client";
 
-import {
-  ArrowDownAZ,
-  ArrowDownWideNarrow,
-  ArrowUpAZ,
-  CalendarArrowDown,
-  CalendarArrowUp,
-} from "lucide-react";
+import { ArrowDownWideNarrow, LucideIcon } from "lucide-react";
 
 import useListParams from "@/shared/hooks/use-list-params";
 import AppDropdownMenu from "@/shared/components/add-dropdown-menu";
-
-function SortHeader() {
+export type SortOption = {
+  label: string;
+  icon: LucideIcon;
+  sortBy: string;
+  sortOrder: "asc" | "desc";
+};
+function TableSortHeader({ options }: { options: SortOption[] }) {
   const { setParams } = useListParams();
 
-  function sort(sortBy: string, sortOrder: string) {
-    setParams({ sortBy, sortOrder, page: "1" });
-  }
-
+  const items = options.map((option) => ({
+    label: option.label,
+    icon: option.icon,
+    iconClassName: "size-4.5 text-gray-500",
+    className: "h-12.5 px-3.5 gap-1.5 hover:bg-blue-50",
+    onClick: () =>
+      setParams({
+        sortBy: option.sortBy,
+        sortOrder: option.sortOrder,
+        page: "1",
+      }),
+  }));
   return (
     <AppDropdownMenu
       contentClassName="w-49.75 rounded-none"
@@ -26,37 +33,8 @@ function SortHeader() {
           Sort <ArrowDownWideNarrow className="size-4" />
         </button>
       }
-      items={[
-        {
-          label: "Title (A-Z) ",
-          icon: ArrowUpAZ,
-          iconClassName: "size-4.5 text-gray-500",
-          className: "h-12.5 px-3.5 gap-1.5 hover:bg-blue-50",
-          onClick: () => sort("title", "desc"),
-        },
-        {
-          label: "Title (Z-A) ",
-          icon: ArrowDownAZ,
-          iconClassName: "size-4.5 text-gray-500",
-          className: "h-12.5 px-3.5 gap-1.5 hover:bg-blue-50",
-          onClick: () => sort("title", "asc"),
-        },
-        {
-          label: "Newest ",
-          icon: CalendarArrowDown,
-          iconClassName: "size-4.5 text-gray-500",
-          className: "h-12.5 px-3.5 gap-1.5 hover:bg-blue-50",
-          onClick: () => sort("createdAt", "desc"),
-        },
-        {
-          label: "Oldest ",
-          icon: CalendarArrowUp,
-          iconClassName: "size-4.5 text-gray-500",
-          className: "h-12.5 px-3.5 gap-1.5 hover:bg-blue-50",
-          onClick: () => sort("createdAt", "asc"),
-        },
-      ]}
+      items={items}
     />
   );
 }
-export default SortHeader;
+export default TableSortHeader;

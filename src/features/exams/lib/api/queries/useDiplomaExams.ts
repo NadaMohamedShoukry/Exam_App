@@ -2,10 +2,10 @@
 
 import { useQuery } from "@tanstack/react-query";
 
-import type { GetExamsParams } from "../../types/exams";
+import type { IGetExamsParams } from "../../types/exams";
 import { fetchDiplomaExams } from "../exams.query";
 
-function useDiplomaExams(params: GetExamsParams) {
+function useDiplomaExams(params: IGetExamsParams) {
   return useQuery({
     queryKey: ["diploma-exams", "list", params],
     queryFn: () => fetchDiplomaExams(params),
