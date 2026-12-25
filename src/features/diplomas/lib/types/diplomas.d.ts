@@ -8,7 +8,7 @@ export interface Diploma {
   immutable: boolean;
   createdAt: string;
   updatedAt: string;
-  exams: Exam[];
+  exams?: Exam[];
 }
 
 export interface PaginationMetadata {
@@ -38,4 +38,22 @@ export interface GetDiplomasParams {
 
 export interface GetDiplomaByIdResponse {
   payload: { diploma: Diploma };
+}
+
+export interface SaveDiplomaRequest {
+  title: string;
+  description: string;
+  image: string;
+}
+
+export interface SaveDiplomaResponse {
+  status: boolean;
+  code: number;
+  payload: {
+    diploma: Diploma;
+  };
+}
+
+export interface DeleteDiplomaResponse {
+  message: string;
 }

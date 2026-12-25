@@ -10,6 +10,8 @@ import Link from "next/link";
 import { Diploma } from "../lib/types/diplomas";
 import TableSortHeader from "@/features/admin-dashboard/components/table-sort-header";
 import TableRowActions from "@/features/admin-dashboard/components/table-row-actions";
+import Image from "next/image";
+import useDeleteDiploma from "../lib/api/mutations/useDeleteDiploma";
 
 function AdminDiplomasTable() {
   const { get, page, setParams } = useListParams();
@@ -23,7 +25,7 @@ function AdminDiplomasTable() {
     sortOrder: get("sortOrder") || undefined,
   };
   const { data, isPending, isError, error } = useDiplomas(params);
-
+  const deleteDiplomaMutation = useDeleteDiploma();
   // what the user is typing, before clicking Apply
   const [search, setSearch] = useState(get("search"));
   const [immutable, setImmutable] = useState(get("immutable"));
@@ -40,7 +42,13 @@ function AdminDiplomasTable() {
       header: "Image",
       className: "w-[100px]",
       cell: (d) => (
-        <img src={d.image} alt="" className="h-20 w-17.5 object-cover" />
+        <Image
+          src={d.image}
+          height={80}
+          width={70}
+          alt={d.title}
+          className="h-20 w-17.5 object-cover"
+        />
       ),
     },
     {
@@ -64,8 +72,8 @@ function AdminDiplomasTable() {
       cell: (d) => (
         <TableRowActions
           viewHref={`/admin/diplomas/${d.id}`}
-          editHref={`/admin/diplomas/${d.id}/edit`}
-          onDelete={() => setDeleteId(d.id)}
+          editHref={`/admin/diplomas/${d.id}/edit-diploma`}
+          onDelete={() => deleteDiplomaMutation.mutate(d.id)}
         />
       ),
     },
@@ -75,7 +83,7 @@ function AdminDiplomasTable() {
       <PageHeader>
         <AdminPagination meta={meta} />
         <Link
-          href={`/admin/diplomas/new`}
+          href={`/admin/diplomas/new-diploma`}
           className="ml-auto bg-emerald-500 px-4 py-2 text-white"
         >
           + Add New Diploma
@@ -109,29 +117,11 @@ function AdminDiplomasTable() {
         </FilterPanel>
         <DataTable
           columns={diplomaColumns}
-          data={data?.payload.data ?? []}
-          getRowKey={(exam) => exam.id}
+          data={diplomas ?? []}
+          getRowKey={(diploma) => diploma.id}
           isLoading={isPending}
           error={error}
         />
-        {/* <AdminTable headers={["Image", "Title", "Description", <SortHeader key="sort" />]}>
-          {diplomas.map((diploma) => (
-            <tr key={diploma.id} className="border-b">
-              <td className="p-2.5">
-                <img src={diploma.image} alt="" className="h-20 w-[70px] object-cover" />
-              </td>
-              <td className="px-4">
-                <p className="w-40 truncate" title={diploma.title}>{diploma.title}</p>
-              </td>
-              <td className="px-4 text-gray-500">
-                <p className="line-clamp-4">{diploma.description}</p>
-              </td>
-              <td className="px-4">
-                <RowActions viewHref={`/admin/diplomas/${diploma.id}`} />
-              </td>
-            </tr>
-          ))}
-        </AdminTable> */}
       </div>
     </div>
   );

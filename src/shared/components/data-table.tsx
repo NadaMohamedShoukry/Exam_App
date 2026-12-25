@@ -68,7 +68,7 @@ function DataTable<T>({
           data.map((row) => (
             <TableRow
               key={getRowKey(row)}
-              className="border-gray-100 hover:bg-gray-50"
+              className="border-gray-100 hover:bg-gray-50 bg-white"
             >
               {columns.map((column, i) => (
                 <TableCell key={i} className="px-4 py-2.5 whitespace-normal">
