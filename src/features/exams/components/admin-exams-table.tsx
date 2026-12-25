@@ -17,6 +17,7 @@ import useDiplomas from "@/features/diplomas/lib/api/queries/useDiplomas";
 import FilterSelect from "@/features/admin-dashboard/components/filter-select";
 import { Search } from "lucide-react";
 import { examSortOptions } from "../lib/constants/sort-options.constant";
+import useDeleteExam from "../lib/api/mutations/useDeleteExam";
 
 function AdminExamsTable() {
   const { get, page, setParams } = useListParams();
@@ -40,8 +41,7 @@ function AdminExamsTable() {
       value: d.id,
     })) ?? [];
 
-  //TODO: write delete exam
-  // const deleteDiplomaMutation = useDeleteDiploma();
+  const deleteDiplomaMutation = useDeleteExam();
 
   // what the user is typing, before clicking Apply
   const [search, setSearch] = useState(get("search"));
@@ -86,11 +86,11 @@ function AdminExamsTable() {
     {
       header: <TableSortHeader options={examSortOptions} />,
       className: "w-[86px]",
-      cell: (d) => (
+      cell: (e) => (
         <TableRowActions
-          viewHref={`/admin/exams/${d.id}`}
-          editHref={`/admin/exams/${d.id}/edit-exam`}
-          onDelete={() => {}}
+          viewHref={`/admin/exams/${e.id}`}
+          editHref={`/admin/exams/${e.id}/edit-exam`}
+          onDelete={() => deleteDiplomaMutation.mutate(e.id)}
         />
       ),
     },

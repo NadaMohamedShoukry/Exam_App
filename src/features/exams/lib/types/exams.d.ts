@@ -64,3 +64,19 @@ export interface IGetExamByIdResponse {
     exam: IExamDetails;
   };
 }
+
+export interface ISaveExamRequest {
+  title: string;
+  description: string;
+  image: string;
+  duration: number;
+  diplomaId: string;
+}
+
+export interface ISaveExamResponse {
+  status: boolean;
+  code: number;
+  payload: {
+    exam: IExamDetails;
+  };
+}

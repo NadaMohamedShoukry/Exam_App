@@ -6,7 +6,6 @@ import { Ban, PenLine, Trash2 } from "lucide-react";
 import PageHeader from "@/features/admin-dashboard/components/page-header";
 import useDiplomaById from "../lib/api/queries/useDiplomaById";
 import AdminDiplomaCard from "./admin-diploma-card";
-import { Button } from "@/components/ui/button";
 import useDeleteDiploma from "../lib/api/mutations/useDeleteDiploma";
 import { useRouter } from "next/navigation";
 
