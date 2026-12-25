@@ -25,6 +25,12 @@ export async function GET(request: NextRequest) {
 
     const page = Number(searchParams.get("page") ?? 1);
     const limit = Number(searchParams.get("limit") ?? 12);
+    const search = searchParams.get("search") ?? undefined;
+    const immutableParam = searchParams.get("immutable"); // "true", "false" or null
+    const immutable =
+      immutableParam === null ? undefined : immutableParam === "true";
+    const sortBy = searchParams.get("sortBy") ?? undefined;
+    const sortOrder = searchParams.get("sortOrder") ?? undefined;
 
     if (
       !Number.isInteger(page) ||
@@ -38,7 +44,14 @@ export async function GET(request: NextRequest) {
       );
     }
 
-    const response = await getDiplomas(token.token, { page, limit });
+    const response = await getDiplomas(token.token, {
+      page,
+      limit,
+      search,
+      immutable,
+      sortBy,
+      sortOrder,
+    });
 
     return NextResponse.json(response);
   } catch (error) {

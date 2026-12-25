@@ -12,18 +12,13 @@ async function AdminDashboardLayout({ children }: AdminDashboardLayoutTypes) {
   await requireRole("ADMIN");
 
   return (
-    // <main className="grid grid-cols-1 lg:grid-cols-2 min-h-screen">
-    //   <section>{children}</section>
-    // </main>
     <div className="flex min-h-screen bg-gray-50">
       <AdminDashboardSidebar />
 
       <div className="flex min-w-0 flex-1 flex-col">
         <AdminDashboardHeader />
 
-        <main className="flex-1 p-4 sm:p-6">
-          <div className="mx-auto w-full max-w-7xl">{children}</div>
-        </main>
+        <main className="flex-1 ">{children}</main>
       </div>
     </div>
   );
