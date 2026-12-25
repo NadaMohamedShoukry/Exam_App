@@ -23,7 +23,7 @@ export interface IRegisterRequest {
   lastName: string;
   phone: string;
 }
-export type IRole = "ADMIN" | "USER";
+export type IRole = "ADMIN" | "USER" | "SUPER_ADMIN";
 export interface IUser {
   id: string;
   username: string;

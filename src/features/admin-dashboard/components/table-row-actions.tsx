@@ -5,11 +5,12 @@ import { Ellipsis, Eye, Pencil, Trash2 } from "lucide-react";
 
 type Props = {
   viewHref: string;
-  editHref: string;
-  onDelete: () => void;
+  editHref?: string;
+  onDelete?: () => void;
+  showDelete?: boolean;
 };
 
-function TableRowActions({ viewHref, editHref, onDelete }: Props) {
+function TableRowActions({ viewHref, editHref, showDelete, onDelete }: Props) {
   return (
     <AppDropdownMenu
       contentClassName="w-34 rounded-none"
@@ -30,21 +31,29 @@ function TableRowActions({ viewHref, editHref, onDelete }: Props) {
           className: "h-12.5 px-3.5 gap-1.5 hover:bg-blue-50",
           href: viewHref,
         },
-        {
-          label: "Edit",
-          icon: Pencil,
-          iconClassName: "size-4 text-blue-500",
-          className: "h-12.5 px-3.5 gap-1.5 hover:bg-blue-50",
-          href: editHref,
-        },
-        {
-          label: "Delete",
-          icon: Trash2,
-          iconClassName: "size-4 text-red-500",
-          className: "h-12.5 px-3.5 gap-1.5 hover:bg-blue-50",
-          variant: "destructive",
-          onClick: onDelete,
-        },
+        ...(editHref
+          ? [
+              {
+                label: "Edit",
+                icon: Pencil,
+                iconClassName: "size-4 text-blue-500",
+                className: "h-12.5 px-3.5 gap-1.5 hover:bg-blue-50",
+                href: editHref,
+              },
+            ]
+          : []),
+        ...(showDelete
+          ? [
+              {
+                label: "Delete",
+                icon: Trash2,
+                iconClassName: "size-4 text-red-500",
+                className: "h-12.5 px-3.5 gap-1.5 hover:bg-blue-50",
+                variant: "destructive" as const,
+                onClick: onDelete,
+              },
+            ]
+          : []),
       ]}
     />
   );
