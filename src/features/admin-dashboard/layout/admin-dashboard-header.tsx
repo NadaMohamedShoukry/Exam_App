@@ -1,7 +1,7 @@
 "use client";
 
-import DashboardBreadcrumbs from "@/shared/layout/dashboard-breadcrumbs";
 import AdminMobileDashboard from "./admin-mobile-dashboard-sidebar";
+import AdminBreadcrumbs from "./admin-breadcrumbs";
 
 function AdminDashboardHeader() {
   return (
@@ -9,7 +9,7 @@ function AdminDashboardHeader() {
       <div className="flex items-center gap-3">
         <AdminMobileDashboard />
         <div className="min-w-0">
-          <DashboardBreadcrumbs />
+          <AdminBreadcrumbs />
         </div>
       </div>
     </header>
