@@ -1,7 +1,11 @@
 import { createAxiosApiClient } from "@/shared/lib/api/axios.api";
 import {
+  ICreateBulkQuestionsRequest,
+  ICreateBulkQuestionsResponse,
   IGetExamQuestionsResponse,
   IGetQuestionByIdResponse,
+  ISaveQuestionRequest,
+  ISaveQuestionResponse,
 } from "../types/questions";
 
 export async function getQuestionsByExamId(
@@ -28,4 +32,49 @@ export async function getQuestionsById(
   );
   console.log(response.data);
   return response.data;
+}
+
+export async function createQuestion(
+  token: string,
+  examId: string,
+  body: ISaveQuestionRequest,
+) {
+  const api = createAxiosApiClient(token);
+
+  const { data } = await api.post<ISaveQuestionResponse>(
+    `/api/questions/exam/${encodeURIComponent(examId)}`,
+    body,
+  );
+
+  return data;
+}
+
+export async function updateQuestion(
+  token: string,
+  questionId: string,
+  body: ISaveQuestionRequest,
+) {
+  const api = createAxiosApiClient(token);
+
+  const { data } = await api.put<ISaveQuestionResponse>(
+    `/api/questions/${encodeURIComponent(questionId)}`,
+    body,
+  );
+
+  return data;
+}
+
+export async function createBulkQuestions(
+  token: string,
+  examId: string,
+  body: ICreateBulkQuestionsRequest,
+) {
+  const api = createAxiosApiClient(token);
+
+  const { data } = await api.post<ICreateBulkQuestionsResponse>(
+    `/api/questions/exam/${encodeURIComponent(examId)}/bulk`,
+    body,
+  );
+
+  return data;
 }

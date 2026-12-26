@@ -43,12 +43,12 @@ function DataTable<T>({
 
   return (
     <Table className="table-fixed font-mono">
-      <TableHeader className={grayHeader ? "bg-gray-200" : "bg-blue-600"}>
+      <TableHeader className={grayHeader ? "bg-gray-200 " : "bg-blue-600"}>
         <TableRow className="hover:bg-transparent">
           {columns.map((column, i) => (
             <TableHead
               key={i}
-              className={`h-9 px-4 text-white ${column.className ?? ""}`}
+              className={`h-9 px-4 text-gray-800 font-medium ${column.className ?? ""}`}
             >
               {column.header}
             </TableHead>

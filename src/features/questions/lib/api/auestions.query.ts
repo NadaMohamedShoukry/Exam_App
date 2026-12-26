@@ -1,4 +1,7 @@
-import { IGetExamQuestionsResponse } from "../types/questions";
+import {
+  IGetExamQuestionsResponse,
+  IGetQuestionByIdResponse,
+} from "../types/questions";
 
 export async function fetchQuestionsByExamId(
   examId: string,
@@ -20,7 +23,7 @@ export async function fetchQuestionsByExamId(
 export async function fetchQuestionId(
   examId: string,
   questionId: string,
-): Promise<IGetExamQuestionsResponse> {
+): Promise<IGetQuestionByIdResponse> {
   console.log("before");
   const response = await fetch(
     `/api/diploma-exams/${encodeURIComponent(examId)}/questions/${encodeURIComponent(questionId)}`,
