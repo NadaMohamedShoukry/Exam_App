@@ -2,9 +2,9 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Ellipsis, ExternalLink, Search, Shredder } from "lucide-react";
+import { ExternalLink, Search, Shredder } from "lucide-react";
 import DataTable, { Column } from "@/shared/components/data-table";
-import AppDropdownMenu from "@/shared/components/add-dropdown-menu";
+
 import useListParams from "@/shared/hooks/use-list-params";
 import FilterPanel from "@/features/admin-dashboard/components/filters-panel";
 import FilterSelect from "@/features/admin-dashboard/components/filter-select";
@@ -13,7 +13,7 @@ import AdminPagination from "@/features/admin-dashboard/components/admin-paginat
 import TableSortHeader from "@/features/admin-dashboard/components/table-sort-header";
 
 import { IAuditLog, IGetAuditLogsParams } from "../lib/types/audit-logs";
-import useAuditLogs from "../lib/api/queries/useAditLogs";
+import useAuditLogs from "../lib/api/queries/useAuditLogs";
 import { auditLogSortOptions } from "../lib/constants/audit-logs.constant";
 import { Button } from "@/components/ui/button";
 import { Can, usePermission } from "@/features/authorization/rbac/rbac-react";
@@ -85,7 +85,7 @@ function AdminAuditLogsTable() {
   if (isPending) return <p className="p-6">Loading...</p>;
   if (isError) return <p className="p-6">{error.message}</p>;
 
-  const columns: Column<IAuditLog>[] = [
+  const auditLogColumns: Column<IAuditLog>[] = [
     {
       header: "Action",
       className: "w-30",
@@ -253,7 +253,7 @@ function AdminAuditLogsTable() {
         </FilterPanel>
 
         <DataTable
-          columns={columns}
+          columns={auditLogColumns}
           data={data.payload.data}
           getRowKey={(log) => log.id}
           error={error}

@@ -1,9 +1,12 @@
+import AdminAuditLogDetails from "@/features/audit-logs/components/admin-audit-log-details";
+
 interface AuditLogsDetailsPageProps {
-  params: Promise<{ logId: string }>;
+  params: Promise<{ logsId: string }>;
 }
 async function AuditLogsDetailsPage({ params }: AuditLogsDetailsPageProps) {
-  const { logId } = await params;
-  return <div>{logId}</div>;
+  const { logsId } = await params;
+  return <AdminAuditLogDetails logId={logsId} />;
+  // return <div>{logsId}</div>;
 }
 
 export default AuditLogsDetailsPage;

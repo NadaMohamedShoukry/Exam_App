@@ -49,7 +49,7 @@ export interface IGetAuditLogResponse {
   status: boolean;
   code: number;
   payload: {
-    data: IAuditLog;
+    auditLog: IAuditLog;
   };
 }
 export interface IDeleteAuditLogsResponse {

@@ -1,4 +1,5 @@
 import {
+  IGetAuditLogResponse,
   IGetAuditLogsParams,
   IGetAuditLogsResponse,
 } from "../types/audit-logs";
@@ -17,6 +18,18 @@ export async function fetchAuditLogs(
 
   if (!response.ok) {
     throw new Error(result.message ?? "Could not load audit logs");
+  }
+
+  return result;
+}
+export async function fetchAuditLog(
+  logId: string,
+): Promise<IGetAuditLogResponse> {
+  const response = await fetch(`/api/audit-logs/${logId}`);
+  const result = await response.json();
+
+  if (!response.ok) {
+    throw new Error(result.message ?? "Could not load audit log");
   }
 
   return result;
