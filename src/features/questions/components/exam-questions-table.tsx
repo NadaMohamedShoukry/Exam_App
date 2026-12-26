@@ -26,7 +26,8 @@ export default function ExamQuestionsTable({
         <TableRowActions
           viewHref={`/admin/exams/${examId}/questions/${question.id}`}
           editHref={`/admin/exams/${examId}/questions/${question.id}/edit-question`}
-          showDelete={true}
+          showEdit={!question.immutable}
+          showDelete={!question.immutable}
           onDelete={() => deleteQuestionMutation.mutate(question.id)}
         />
       ),

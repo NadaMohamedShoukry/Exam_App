@@ -7,10 +7,17 @@ type Props = {
   viewHref: string;
   editHref?: string;
   onDelete?: () => void;
+  showEdit?: boolean;
   showDelete?: boolean;
 };
 
-function TableRowActions({ viewHref, editHref, showDelete, onDelete }: Props) {
+function TableRowActions({
+  viewHref,
+  editHref,
+  showEdit,
+  showDelete,
+  onDelete,
+}: Props) {
   return (
     <AppDropdownMenu
       contentClassName="w-34 rounded-none"
@@ -31,7 +38,7 @@ function TableRowActions({ viewHref, editHref, showDelete, onDelete }: Props) {
           className: "h-12.5 px-3.5 gap-1.5 hover:bg-blue-50",
           href: viewHref,
         },
-        ...(editHref
+        ...(editHref || showEdit
           ? [
               {
                 label: "Edit",

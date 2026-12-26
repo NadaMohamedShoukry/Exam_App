@@ -1,3 +1,5 @@
+import { SlidersHorizontal } from "lucide-react";
+
 type Props = {
   children: React.ReactNode;
   onApply: () => void;
@@ -7,7 +9,10 @@ type Props = {
 function FilterPanel({ children, onApply, onClear }: Props) {
   return (
     <section className="bg-white">
-      <h2 className="bg-blue-600 p-2.5 text-white">Search & Filters</h2>
+      <div className="flex items-center gap-1 px-2.5 bg-blue-600">
+        <SlidersHorizontal className="size-5 text-white" />
+        <h2 className=" p-2.5 text-white">Search & Filters</h2>
+      </div>
       <div className="space-y-2.5 p-4">
         {children}
         <div className="flex justify-end gap-2">
