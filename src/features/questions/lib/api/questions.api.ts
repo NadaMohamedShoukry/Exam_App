@@ -2,8 +2,10 @@ import { createAxiosApiClient } from "@/shared/lib/api/axios.api";
 import {
   ICreateBulkQuestionsRequest,
   ICreateBulkQuestionsResponse,
+  IDeleteQuestionResponse,
   IGetExamQuestionsResponse,
   IGetQuestionByIdResponse,
+  ISaveQuestionIdInBodyRequest,
   ISaveQuestionRequest,
   ISaveQuestionResponse,
 } from "../types/questions";
@@ -74,6 +76,29 @@ export async function createBulkQuestions(
   const { data } = await api.post<ICreateBulkQuestionsResponse>(
     `/api/questions/exam/${encodeURIComponent(examId)}/bulk`,
     body,
+  );
+
+  return data;
+}
+export async function createQuestionByIdInBody(
+  token: string,
+  body: ISaveQuestionIdInBodyRequest,
+) {
+  const api = createAxiosApiClient(token);
+
+  const { data } = await api.post<ISaveQuestionResponse>(
+    `/api/questions`,
+    body,
+  );
+
+  return data;
+}
+
+export async function deleteQuestion(token: string, questionId: string) {
+  const api = createAxiosApiClient(token);
+
+  const { data } = await api.delete<IDeleteQuestionResponse>(
+    `/api/questions/${encodeURIComponent(questionId)}`,
   );
 
   return data;

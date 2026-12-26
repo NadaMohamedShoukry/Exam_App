@@ -34,7 +34,11 @@ export interface ISaveQuestionRequest {
   text: string;
   answers: IAnswerRequest[];
 }
-
+export interface ISaveQuestionIdInBodyRequest {
+  text: string;
+  questionId: string;
+  answers: IAnswerRequest[];
+}
 export interface IAnswerResponse {
   id: string;
   text: string;
@@ -83,4 +87,8 @@ export interface ICreateBulkQuestionsResponse {
     questions: IQuestionResponse[];
     count: number;
   };
+}
+
+export interface IDeleteQuestionResponse {
+  message: string;
 }

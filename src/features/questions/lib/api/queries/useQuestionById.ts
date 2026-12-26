@@ -6,7 +6,7 @@ function useQuestionById(examId: string, questionId: string) {
   return useQuery({
     queryKey: ["questions", questionId],
     queryFn: () => fetchQuestionId(examId, questionId),
-    // enabled: Boolean(diplomaId),
+    enabled: Boolean(questionId),
   });
 }
 

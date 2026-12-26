@@ -4,6 +4,7 @@ import { ISaveExamRequest } from "@/features/exams/lib/types/exams";
 import {
   createBulkQuestions,
   createQuestion,
+  deleteQuestion,
   updateQuestion,
 } from "../api/questions.api";
 import { getServerSession } from "next-auth";
@@ -72,5 +73,32 @@ export async function createBulkQuestionsAction(
     return { success: true, message: "Questions saved" };
   } catch {
     return { success: false, message: "Could not save the questions" };
+  }
+}
+
+export async function deleteQuestionAction(questionId: string) {
+  // 1. is this user allowed?
+  const session = await getServerSession(authOptions);
+  const token = await getAccessToken();
+  const permission = "questions:delete";
+
+  if (
+    !token ||
+    !session?.user.role ||
+    !hasPermission(session.user.role, permission)
+  ) {
+    return { success: false, message: "You are not allowed to do this" };
+  }
+
+  // 2. send it to Express
+  try {
+    const res = await deleteQuestion(token, questionId);
+
+    return {
+      success: true,
+      message: res.message || "Question deleted successfully",
+    };
+  } catch {
+    return { success: false, message: "Could not delete the question" };
   }
 }

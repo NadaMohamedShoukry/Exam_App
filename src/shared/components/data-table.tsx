@@ -48,7 +48,7 @@ function DataTable<T>({
           {columns.map((column, i) => (
             <TableHead
               key={i}
-              className={`h-9 px-4 text-gray-800 font-medium ${column.className ?? ""}`}
+              className={`h-9 px-4 ${grayHeader ? "text-gray-800" : "text-white"} font-medium ${column.className ?? ""}`}
             >
               {column.header}
             </TableHead>

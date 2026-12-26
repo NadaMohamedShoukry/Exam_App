@@ -1,20 +1,21 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+
 import { Plus } from "lucide-react";
 import DataTable, { Column } from "@/shared/components/data-table";
 import useQuestionsByExamId from "@/features/questions/lib/api/queries/useQuestionsByExamId";
 import { IQuestion } from "@/features/questions/lib/types/questions";
 import TableRowActions from "@/features/admin-dashboard/components/table-row-actions";
+import useDeleteQuestion from "../lib/api/mutations/useDeleteQuestion";
 type ExamQuestionsTableProps = {
   examId: string;
 };
 export default function ExamQuestionsTable({
   examId,
 }: ExamQuestionsTableProps) {
-  const router = useRouter();
   const { data, isLoading, error } = useQuestionsByExamId(examId ?? "");
+  const deleteQuestionMutation = useDeleteQuestion(examId);
 
   const columns: Column<IQuestion>[] = [
     { header: "Title", cell: (question) => question.text },
@@ -26,7 +27,7 @@ export default function ExamQuestionsTable({
           viewHref={`/admin/exams/${examId}/questions/${question.id}`}
           editHref={`/admin/exams/${examId}/questions/${question.id}/edit-question`}
           showDelete={true}
-          //   onDelete={() => deleteDiplomaMutation.mutate(question.id)}
+          onDelete={() => deleteQuestionMutation.mutate(question.id)}
         />
       ),
     },
