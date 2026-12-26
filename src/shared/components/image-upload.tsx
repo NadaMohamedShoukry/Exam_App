@@ -10,7 +10,7 @@ type ImageUploadProps = {
 function ImageUpload({ preview, isUploading, onFile }: ImageUploadProps) {
   return (
     <label
-      className="flex h-[88px] cursor-pointer items-center gap-4 border border-gray-200 px-6 focus-within:border-blue-600"
+      className="flex h-22 cursor-pointer items-center gap-4 border border-gray-200 px-6 focus-within:border-blue-600"
       onDragOver={(e) => e.preventDefault()}
       onDrop={(e) => {
         e.preventDefault(); // stop the browser from opening the file

@@ -1,5 +1,7 @@
+import AdminCreateExam from "@/features/exams/components/admin-create-exam";
+
 function CreateExamPage() {
-  return <div>Hiiiiii</div>;
+  return <AdminCreateExam />;
 }
 
 export default CreateExamPage;

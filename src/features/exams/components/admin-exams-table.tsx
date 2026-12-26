@@ -90,6 +90,7 @@ function AdminExamsTable() {
         <TableRowActions
           viewHref={`/admin/exams/${e.id}`}
           editHref={`/admin/exams/${e.id}/edit-exam`}
+          showDelete={true}
           onDelete={() => deleteDiplomaMutation.mutate(e.id)}
         />
       ),
@@ -119,12 +120,12 @@ function AdminExamsTable() {
         >
           <div className="relative">
             <input
-              className="h-[46px] w-full border border-gray-200 px-2.5 text-sm outline-none focus:border-blue-600"
+              className="h-11.5 w-full border border-gray-200 px-2.5 text-sm outline-none focus:border-blue-600"
               placeholder="Search by title"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
             />
-            <Search className="absolute top-[15px] right-2.5 size-4 text-gray-300" />
+            <Search className="absolute top-3.75 right-2.5 size-4 text-gray-300" />
           </div>
 
           <div className="flex flex-wrap gap-2.5">

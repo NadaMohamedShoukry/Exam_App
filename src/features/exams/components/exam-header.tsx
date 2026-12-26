@@ -1,4 +1,3 @@
-// components/quiz-header.tsx
 type ExamHeaderProps = {
   title: string;
   current: number;

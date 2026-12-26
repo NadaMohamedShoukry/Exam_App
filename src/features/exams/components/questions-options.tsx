@@ -1,6 +1,5 @@
 import { IQuestion } from "@/features/questions/lib/types/questions";
 
-// components/question-options.tsx
 type QuestionsOptionsProps = {
   question: IQuestion;
   selected?: string;

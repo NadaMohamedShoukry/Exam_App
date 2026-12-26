@@ -107,7 +107,7 @@ function AdminDiplomaForm({ diploma }: { diploma?: Diploma }) {
             </FieldLabel>
             <Input
               id="title"
-              className={`h-[46px] rounded-none border-gray-200 shadow-none focus-visible:ring-0 focus-visible:border-blue-600`}
+              className={`h-11.5 rounded-none border-gray-200 shadow-none focus-visible:ring-0 focus-visible:border-blue-600`}
               {...register("title")}
             />
             <FieldError errors={[errors.title]} />
@@ -122,7 +122,7 @@ function AdminDiplomaForm({ diploma }: { diploma?: Diploma }) {
             </FieldLabel>
             <Textarea
               id="description"
-              className={`h-[129px] resize-none rounded-none border-gray-200 shadow-none focus-visible:ring-0 focus-visible:border-blue-600`}
+              className={`h-32.25 resize-none rounded-none border-gray-200 shadow-none focus-visible:ring-0 focus-visible:border-blue-600`}
               {...register("description")}
             />
             <FieldError errors={[errors.description]} />

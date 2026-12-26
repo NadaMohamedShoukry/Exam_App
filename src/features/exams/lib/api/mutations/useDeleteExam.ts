@@ -9,13 +9,14 @@ function useDeleteExam() {
   return useMutation({
     mutationFn: async (examId: string) => {
       const result = await deleteExamAction(examId);
-      if (!result.success) toast.error(result.message);
+      if (!result.success) throw new Error(result.message);
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["diploma-exams", "list"] });
 
       toast.success("Exam deleted successfully.");
     },
+    onError: (error) => toast.error(error.message),
   });
 }
 

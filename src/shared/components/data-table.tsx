@@ -21,6 +21,7 @@ type DataTableProps<T> = {
   isLoading?: boolean;
   error?: Error | null;
   emptyMessage?: string;
+  grayHeader?: boolean;
 };
 
 function DataTable<T>({
@@ -30,6 +31,7 @@ function DataTable<T>({
   isLoading,
   error,
   emptyMessage = "No data found",
+  grayHeader,
 }: DataTableProps<T>) {
   const message = isLoading
     ? "Loading..."
@@ -41,7 +43,7 @@ function DataTable<T>({
 
   return (
     <Table className="table-fixed font-mono">
-      <TableHeader className="bg-blue-600">
+      <TableHeader className={grayHeader ? "bg-gray-200" : "bg-blue-600"}>
         <TableRow className="hover:bg-transparent">
           {columns.map((column, i) => (
             <TableHead

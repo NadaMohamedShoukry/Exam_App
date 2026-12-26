@@ -10,7 +10,7 @@ function useSaveExam(examId?: string) {
   return useMutation({
     mutationFn: async (values: ISaveExamRequest) => {
       const result = await saveExamAction(values, examId);
-      if (!result.success) toast.error(result.message);
+      if (!result.success) throw new Error(result.message);
     },
     onSuccess: async () => {
       await queryClient.invalidateQueries({
@@ -21,6 +21,7 @@ function useSaveExam(examId?: string) {
       });
       toast.success("Exam saved successfully.");
     },
+    onError: (error) => toast.error(error.message),
   });
 }
 export default useSaveExam;
