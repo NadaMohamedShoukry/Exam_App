@@ -1,6 +1,5 @@
 "use server";
 
-import { ISaveExamRequest } from "@/features/exams/lib/types/exams";
 import {
   createBulkQuestions,
   createQuestion,
