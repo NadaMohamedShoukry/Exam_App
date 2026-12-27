@@ -1,5 +1,6 @@
 import NewPasswordForm from "@/features/authentication/components/password-management/new-password-form";
 import Link from "next/link";
+import { Suspense } from "react";
 
 function NewPasswordPage() {
   return (
@@ -12,7 +13,10 @@ function NewPasswordPage() {
           Create a new strong password for your account.
         </p>
       </div>
-      <NewPasswordForm />
+      <Suspense fallback={<p>Loading...</p>}>
+        <NewPasswordForm />
+      </Suspense>
+
       <p className="font-medium text-sm text-center text-gray-500 mt-3">
         Don’t have an account?
         <Link
