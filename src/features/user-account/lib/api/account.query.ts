@@ -1,6 +1,6 @@
-import { GetAccountResponse } from "../types/account";
+import { IGetAccountResponse } from "../types/account";
 
-export async function fetchAccount(): Promise<GetAccountResponse> {
+export async function fetchAccount(): Promise<IGetAccountResponse> {
   const response = await fetch("/api/account");
 
   const result = await response.json();

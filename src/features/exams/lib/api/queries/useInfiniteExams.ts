@@ -2,11 +2,11 @@
 
 import { useInfiniteQuery } from "@tanstack/react-query";
 
-import type { GetExamsParams } from "../../types/exams";
+import type { IGetExamsParams } from "../../types/exams";
 import { fetchDiplomaExams } from "../exams.query";
 
 // remove page because we will detect it through code
-type InfiniteDiplomaExamsParams = Omit<GetExamsParams, "page">;
+type InfiniteDiplomaExamsParams = Omit<IGetExamsParams, "page">;
 
 function useInfiniteDiplomaExams(params: InfiniteDiplomaExamsParams) {
   const queryParams = { limit: 12, ...params };
