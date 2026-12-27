@@ -1,6 +1,7 @@
 import PasswordForm from "@/features/authentication/components/create-account/password-form";
 
 import Image from "next/image";
+import { Suspense } from "react";
 
 function PasswordPage() {
   return (
@@ -15,7 +16,9 @@ function PasswordPage() {
         <h1 className=" text-3xl text-gray-800 font-bold mb-3">
           Create Account
         </h1>
-        <PasswordForm />
+        <Suspense fallback={<p>Loading...</p>}>
+          <PasswordForm />
+        </Suspense>
       </div>
     </div>
   );

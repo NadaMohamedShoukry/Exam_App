@@ -2,6 +2,7 @@ import VerifyEmailForm from "@/features/authentication/components/create-account
 
 import Image from "next/image";
 import Link from "next/link";
+import { Suspense } from "react";
 type VerifyEmailPageProps = {
   searchParams: Promise<{ email?: string }>;
 };
@@ -36,8 +37,9 @@ async function VerifyEmailPage({ searchParams }: VerifyEmailPageProps) {
           </div>
         </div>
       </div>
-
-      <VerifyEmailForm email={email ?? ""} />
+      <Suspense fallback={<p>Loading...</p>}>
+        <VerifyEmailForm email={email ?? ""} />
+      </Suspense>
     </div>
   );
 }

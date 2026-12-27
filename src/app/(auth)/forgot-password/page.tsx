@@ -1,5 +1,6 @@
 import ForgotPasswordForm from "@/features/authentication/components/password-management/forgot-password-form";
 import Link from "next/link";
+import { Suspense } from "react";
 function ForgotPasswordPage() {
   return (
     <div className="flex flex-col gap-4">
@@ -9,7 +10,9 @@ function ForgotPasswordPage() {
           Don’t worry, we will help you recover your account.
         </p>
       </div>
-      <ForgotPasswordForm />
+      <Suspense fallback={<p>Loading...</p>}>
+        <ForgotPasswordForm />
+      </Suspense>
       <p className="font-medium text-sm text-center text-gray-500 mt-3">
         Don’t have an account?
         <Link

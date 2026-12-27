@@ -1,5 +1,6 @@
 import UserInfoForm from "@/features/authentication/components/create-account/user-info-form";
 import Image from "next/image";
+import { Suspense } from "react";
 
 function RegisterPage() {
   return (
@@ -14,7 +15,9 @@ function RegisterPage() {
         <h1 className=" text-3xl text-gray-800 font-bold mb-3">
           Create Account
         </h1>
-        <UserInfoForm />
+        <Suspense fallback={<p>Loading...</p>}>
+          <UserInfoForm />
+        </Suspense>
       </div>
     </div>
   );
