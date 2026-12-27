@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
 
-function AdminDashboardPage() {
-  redirect("/admin/diplomas");
+function UserDashboardPage() {
+  redirect("/dashboard/diplomas");
 }
 
-export default AdminDashboardPage;
+export default UserDashboardPage;
